@@ -480,6 +480,17 @@ textarea.inp{width:100%;min-height:60px;resize:vertical;}
   </div>
 </div>
 
+<!-- Week leader -->
+<div class="overlay" id="lead-modal">
+  <div class="modal" style="max-width:420px;">
+    <div class="modal-t" id="lead-title">Who leads this week?</div>
+    <div class="modal-s">For trading a week. It changes this week only; the rest of the rotation stays the same. Swap both weeks if two people are trading.</div>
+    <input type="hidden" id="lead-w"/>
+    <div class="pgrid" id="lead-grid"></div>
+    <div class="macts"><button class="btn bghost" onclick="setLead('rotation')">Back to rotation</button><button class="btn bghost" onclick="closeModal('lead-modal')">Cancel</button></div>
+  </div>
+</div>
+
 <!-- Electives -->
 <div class="overlay" id="elec-modal">
   <div class="modal">
@@ -645,7 +656,7 @@ const RP=()=>`rooms/${ROOM}`;
 let db=null,me='',tab='upcoming',curW=1,searchQ='';
 let prefs={course:'all',readings:false,theme:null,mine:'todo',legend:false};
 const fb={state:{},personal:{},comments:{},links:{},blocked:{},grades:{},ratings:{},polls:{},
-  settings:{},announce:{},leadernotes:{},meetings:{},custom:{},overrides:{},enroll:{},presence:{},log:[]};
+  settings:{},announce:{},leadernotes:{},meetings:{},custom:{},overrides:{},enroll:{},leaders:{},presence:{},log:[]};
 let dbStatus='loading',dbErrPath='';   // loading | live | offline | locked | nosdk
 const loaded={state:false,personal:false};
 let ALL=[],BYID={},HIDDEN=[];
@@ -690,7 +701,10 @@ function first(n){return String(n||'').split(' ')[0];}
 function memOf(n){return MEM.find(m=>m.name===n);}
 function av(m,s){return `<div class="av" style="width:${s}px;height:${s}px;background:${m.bg};color:${m.cl};font-size:${Math.floor(s*.34)}px;">${m.init}</div>`;}
 function mAv(n){const m=memOf(n);return m?`<span class="mav" title="${esc(n)}" style="background:${m.bg};color:${m.cl};">${m.init}</span>`:'';}
-function lead(w){const st=+(fb.settings.leaderStart??4);return MEM[((w-1)+st)%MEM.length];}
+const LEAD_SWAPS={4:'Tyler',5:'Andrew'};   // Tyler and Andrew traded weeks 4 and 5 (Oct 12)
+function rotLead(w){const st=+(fb.settings.leaderStart??4);return MEM[((w-1)+st)%MEM.length];}
+function lead(w){const o=(fb.leaders||{})['w'+w]||LEAD_SWAPS[w];return (o&&o!=='rotation'&&memOf(o))||rotLead(w);}
+function isSwapped(w){return lead(w).name!==rotLead(w).name;}
 function crs(c){return COURSES[c]||COURSES.OTHER;}
 function cBadge(c){const k=crs(c);return `<span class="cb k-${k.k}" title="${esc(c)} ${esc(k.full)}">${esc(k.s)}</span>`;}
 const isTeam=x=>x.t==='team'&&isCore(x.c);          // Team 5 deliverable: one shared checkbox
@@ -820,6 +834,7 @@ function setupListeners(){
   L('custom',v=>{fb.custom=v;rebuildItems();renderAll();});
   L('overrides',v=>{fb.overrides=v;rebuildItems();renderAll();});
   L('enroll',v=>{fb.enroll=v;renderAll();});
+  L('leaders',v=>{fb.leaders=v;renderAll();});
   sub$(db.ref(`${P}/log`).limitToLast(120),s=>{
     fb.log=Object.values(s.val()||{}).sort((a,b)=>(b.ts||0)-(a.ts||0));
     updateBadge();if(tab==='log')renderAll();
@@ -1064,7 +1079,7 @@ function applyQuarter(cfg){
   SESSIONS=Object.values(cfg.sessions||{});CLOSURES=Object.values(cfg.closures||{});
   ELECTIVES=Object.keys(COURSES).filter(c=>!COURSES[c].core);
   P=`${RP()}/${cfg.id}`;
-  Object.assign(fb,{state:{},personal:{},comments:{},links:{},blocked:{},grades:{},ratings:{},polls:{},settings:{},announce:{},leadernotes:{},meetings:{},custom:{},overrides:{},enroll:{},log:[]});
+  Object.assign(fb,{state:{},personal:{},comments:{},links:{},blocked:{},grades:{},ratings:{},polls:{},settings:{},announce:{},leadernotes:{},meetings:{},custom:{},overrides:{},enroll:{},leaders:{},log:[]});
   loaded.state=loaded.personal=false;celebBase=null;
   try{privNotes=JSON.parse(localStorage.getItem(notesKey())||'{}');}catch(e){privNotes={};}
   if(prefs.course!=='all'&&!COURSES[prefs.course])prefs.course='all';
@@ -1392,7 +1407,7 @@ function rWeek(){
   <div class="wk-grid">
     <div class="wk-side">
       <div class="sec"><div class="card">
-        <div class="lcard">${av(m,44)}<div style="flex:1;"><div class="lname">${esc(m.name)}${isLeader?' <span class="badge">That’s you</span>':''}</div><div class="lsub">Leads week ${w}${nextL?`. ${esc(first(nextL.name))} is next.`:''}</div></div></div>
+        <div class="lcard">${av(m,44)}<div style="flex:1;"><div class="lname">${esc(m.name)}${isLeader?' <span class="badge">That’s you</span>':''}</div><div class="lsub">Leads week ${w}${isSwapped(w)?` <span class="meta-mini">(swapped; rotation had ${esc(first(rotLead(w).name))})</span>`:''}${nextL?`. ${esc(first(nextL.name))} is next.`:''} <button class="link-btn" onclick="openLead(${w})">Change</button></div></div></div>
         <div class="ln-box">
           <div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:12px;color:var(--t3);">Leader notes</span>${isLeader?`<button class="link-btn" onclick="openLeaderNotes()">${ln?.text?'Edit':'Write notes'}</button>`:''}</div>
           ${ln?.text?`<div class="ln-content" style="margin-top:4px;">${esc(ln.text)}</div><div class="ln-meta">${esc(ln.by||'')}, ${fmtTs(ln.ts)}</div>`:`<div class="ln-meta">${isLeader?'Add an agenda or who is taking what.':'No notes yet.'}</div>`}
@@ -1515,6 +1530,7 @@ function rGuide(){
     ${R('📚','Readings are hidden by default','There are about 100 readings and videos. Turn on “Show readings and videos” to see them.')}
     ${R('🎓','Class sessions with real times','Foster Live, review sessions, and office hours come from Foster’s official Fall schedule and show on This Week for the courses you take. Team 5 is in section A, so Strategy and Macro Foster Lives show 5:00 to 6:30 PM PT. Team meetings get an “Overlaps” warning if they are ever moved on top of a Foster Live.')}
     ${R('📅','Meetings you can move','Edit any single meeting to change its date or time, cancel it for one week, or add an extra session.')}
+    ${R('🔁','Trading a leader week','On This Week, click Change next to the leader’s name. It only affects that week, so swap both weeks when two people trade.')}
     ${R('🌎','Three time zones','Team 5 spans Pacific (Tyler, Amadeusz, Samantha, Audrey), Central (Andrew), and Eastern (Taiwo). Every meeting shows all three, the Teams update does too, and “Team this week” shows each person’s local time.')}
     ${R('➕','Add assignments','Anything missing, like MGMT 560 or Marketing Analytics work, can be added with “+ Add assignment”.')}
     ${R('📆','Calendar export','Schedule tab: download every graded deadline and meeting as a calendar file.')}
@@ -1648,6 +1664,22 @@ function saveEdit(id){
 function clearEdit(id){db.ref(`${P}/overrides/${id}`).remove();subOpen[id]=null;toast('Back to the original','tok');}
 function hideItem(id){if(!ready())return;if(!confirm('Remove this from the tracker for everyone? You can restore it from All Work.'))return;db.ref(`${P}/overrides/${id}`).update({hidden:true,by:me,ts:TS()});logAct('removed from the tracker:',id);open[id]=false;}
 function unhideItem(id){db.ref(`${P}/overrides/${id}/hidden`).remove();}
+
+/* Week leader swaps */
+function openLead(w){
+  if(!ready())return;
+  document.getElementById('lead-w').value=w;
+  document.getElementById('lead-title').textContent=`Who leads week ${w}?`;
+  const cur=lead(w).name;
+  document.getElementById('lead-grid').innerHTML=MEM.map(m=>`<button class="pbtn"${m.name===cur?' style="border-color:var(--accent);"':''} onclick="setLead('${esc(m.name)}')">${av(m,28)}${esc(first(m.name))}${m.name===rotLead(w).name?' <span class="meta-mini">(rotation)</span>':''}</button>`).join('');
+  showModal('lead-modal');
+}
+function setLead(name){
+  const w=+document.getElementById('lead-w').value;
+  db.ref(`${P}/leaders/w${w}`).set(name);
+  logAct(name==='rotation'?`put week ${w} back on the normal rotation`:`made ${first(name)} the week ${w} leader`,'');
+  closeModal('lead-modal');toast(name==='rotation'?`Week ${w} is back on the rotation`:`${first(name)} leads week ${w}`,'tok');
+}
 
 /* Electives */
 function openElectives(){
