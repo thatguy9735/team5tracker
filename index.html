@@ -1,353 +1,168 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
-<title>Team 5 Tracker | Autumn 2026</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📋</text></svg>"/>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<title>Team 5 Tracker</title>
+<link rel="icon" href="icon-192.png"/>
+<link rel="apple-touch-icon" href="icon-180.png"/>
+<link rel="manifest" href="manifest.webmanifest"/>
+<meta name="theme-color" content="#4b2e83"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Shippori+Mincho:wght@500;600&display=swap" rel="stylesheet"/>
 <style>
-:root,[data-theme=dark]{
-  --bg:#0c0e18;--s1:#12151f;--s2:#1a1d2b;--s3:#22263a;
-  --b1:#252838;--b2:#2f3347;
-  --accent:#6366f1;--acc2:#4f52d9;--accs:rgba(99,102,241,.14);
-  --green:#22c55e;--gs:rgba(34,197,94,.13);
-  --amber:#f59e0b;--as2:rgba(245,158,11,.13);
-  --red:#ef4444;--rs:rgba(239,68,68,.13);
-  --sky:#38bdf8;--ss:rgba(56,189,248,.13);
-  --orange:#fb923c;
-  --t1:#eaecf8;--t2:#a0a5c4;--t3:#636887;
-  --macro:#2dd4bf;--ma:#fb923c;--strat:#a5b4fc;--cons:#f472b6;--mktg:#38bdf8;--other:#a0a5c4;
-  --r:10px;--rsm:6px;--rlg:14px;--shadow:0 1px 2px rgba(0,0,0,.35),0 8px 24px rgba(0,0,0,.25);
-  --sunken:#0f1220;
+/* Purple and gold from the team's presentation. Structure: quiet lists under one bold count to the next deadline. */
+:root,[data-theme=light]{
+  color-scheme:light;
+  --bg:#fff;--panel:#f7f5fa;--card:#fff;--soft:#f3eff9;--line:#ddd3ee;--ctl:#8b81a3;
+  --ink:#2b2140;--t1:#2b2140;--t2:#574e6d;--t3:#6b6280;
+  --band:#4b2e83;--accent:#4b2e83;--on:#fff;--gold:#b7a57a;--goldt:#dccfa8;--tint:#f3ecd9;
+  --red:#b52f24;--redbg:#fbe7e4;--green:#2f6b45;--amber:#7a5a10;
+  --macro:#1f7a70;--ma:#a8571c;--strat:#6d8040;--cons:#a34b7e;--mktg:#3a76a0;--other:#6b6280;--p6:#7e4fb0;--p7:#96791a;--p8:#3d8456;
+  --b1:var(--line);--b2:var(--line);--s1:var(--card);--s2:var(--soft);
+  --serif:"Shippori Mincho",Georgia,serif;
 }
-[data-theme=light]{
-  --bg:#f5f6fb;--s1:#ffffff;--s2:#f0f1f8;--s3:#e5e7f1;
-  --b1:#dde0ef;--b2:#c8ccdf;
-  --accent:#4f46e5;--acc2:#3730a3;--accs:rgba(79,70,229,.1);
-  --green:#15803d;--gs:rgba(22,163,74,.1);
-  --amber:#b45309;--as2:rgba(217,119,6,.1);
-  --red:#dc2626;--rs:rgba(220,38,38,.1);
-  --sky:#0369a1;--ss:rgba(2,132,199,.1);
-  --orange:#c2410c;
-  --t1:#1e1f2e;--t2:#4b5280;--t3:#7c82a3;
-  --macro:#0f766e;--ma:#c2410c;--strat:#4338ca;--cons:#be185d;--mktg:#0369a1;--other:#4b5280;
-  --shadow:0 1px 2px rgba(20,24,60,.06),0 8px 24px rgba(20,24,60,.05);
-  --sunken:#eceef6;
+[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#15101f;--panel:#1e172c;--card:#1e172c;--soft:#2a2040;--line:#362b4c;--ctl:#8a7ea6;
+  --ink:#efeaf8;--t1:#efeaf8;--t2:#cbc2dc;--t3:#b0a6c6;
+  --band:#372062;--accent:#c8b3f1;--on:#1d1130;--tint:#3a3220;
+  --red:#ff9d92;--redbg:#43191f;--green:#86c79c;--amber:#e3c67c;
+  --macro:#5cc4b8;--ma:#e59a5f;--strat:#a5ba75;--cons:#e08fbd;--mktg:#7db4da;--other:#b0a6c6;--p6:#c39bea;--p7:#d6bc5c;--p8:#80c79a;
 }
-*{box-sizing:border-box;margin:0;padding:0;}
-html,body{min-height:100%;background:var(--bg);color:var(--t1);font-family:'Outfit',system-ui,sans-serif;font-size:15px;line-height:1.5;}
-button,input,select,textarea{font-family:inherit;}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
-::-webkit-scrollbar{width:6px;height:6px;}::-webkit-scrollbar-thumb{background:var(--b2);border-radius:3px;}
-.app{max-width:1160px;margin:0 auto;padding:env(safe-area-inset-top,0px) clamp(12px,3vw,28px) calc(80px + env(safe-area-inset-bottom,0px));}
-.sval,.due,.pplc,.pmeta,.grade-chip,.st-chip{font-variant-numeric:tabular-nums;}
-.wtitle,.modal-t,.poll-q{text-wrap:balance;}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;}}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip;padding-bottom:48px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0;text-align:start}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#hero :focus-visible{outline-color:var(--goldt)}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
+h1,h2,.brand,.modal-t{font-family:var(--serif);font-weight:600}
+h1{font-size:32px;line-height:1.15;text-wrap:balance}h2{font-size:22px;line-height:1.25}h3{font-size:15px;font-weight:600}
+.dim{color:var(--t3)}.sm{font-size:14px}.bad{color:var(--red);font-weight:600}
+.w{max-width:1160px;padding-inline:36px}
 
-/* Header */
-header{display:flex;align-items:center;justify-content:space-between;padding:16px 0 12px;border-bottom:1px solid var(--b1);gap:10px;flex-wrap:wrap;}
-.logo{font-size:18px;font-weight:700;letter-spacing:-.3px;display:flex;align-items:baseline;gap:10px;}
-.logo small{font-size:13px;font-weight:400;color:var(--t3);}
-.hright{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
-.you-btn{display:flex;align-items:center;gap:7px;background:var(--s2);border:1px solid var(--b2);border-radius:20px;padding:5px 12px 5px 6px;cursor:pointer;font-size:13px;color:var(--t2);}
-.you-btn:hover{border-color:var(--accent);color:var(--t1);}
-.icon-btn{background:var(--s2);border:1px solid var(--b1);border-radius:var(--rsm);padding:6px 10px;font-size:13px;cursor:pointer;color:var(--t2);line-height:1.2;}
-.icon-btn:hover{color:var(--t1);border-color:var(--b2);}
-.infobar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0 0;flex-wrap:wrap;}
-.presence-row{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--t3);}
-.pavs{display:flex;gap:3px;}
-.sync-ok{color:var(--green);}.sync-err{color:var(--red);}
-.meet-chip{font-size:12px;background:var(--accs);color:var(--accent);border-radius:20px;padding:3px 11px;border:none;cursor:pointer;}
+/* Frame */
+.side{position:fixed;inset:0 auto 0 0;width:224px;display:flex;flex-direction:column;gap:6px;padding:24px 16px 16px;background:var(--panel);border-inline-end:1px solid var(--line);z-index:5}
+.brand{font-size:22px;color:var(--accent);margin:0 0 2px 12px}.brand small{display:block;font:500 14px/1.4 Geist,system-ui,sans-serif;color:var(--t3)}
+.find{min-height:44px;border:1px solid var(--line);border-radius:8px;padding:0 12px;margin:12px 0 10px;color:var(--t3);display:flex;align-items:center;justify-content:space-between;background:var(--card)}
+.side nav{display:grid;gap:4px}.side nav button{min-height:44px;padding:0 12px;border-radius:6px;font-weight:500;color:var(--t3);display:flex;align-items:center;justify-content:space-between}
+.side nav [aria-current]{background:var(--accent);color:var(--on)}.side nav button:not([aria-current]):hover{background:var(--soft);color:var(--ink)}
+.foot{margin-top:auto;display:grid;gap:4px}.sync{font-size:14px;color:var(--t3);padding:0 12px;display:flex;gap:8px;align-items:center}
+.sdot{width:9px;height:9px;border-radius:50%;background:var(--amber);flex:none}.sdot.good{background:var(--green)}.sdot.bad{background:var(--red)}
+.who{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 12px;font-weight:500;border-radius:6px}.who:hover{background:var(--soft)}
+.av{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--soft);color:var(--ink);font-size:12px;font-weight:600;flex:none;position:relative}
+.av.on{background:var(--green);color:var(--bg)}.av.here::after{content:"";position:absolute;right:-1px;bottom:-1px;width:10px;height:10px;border-radius:50%;background:var(--green);border:2px solid var(--bg)}
+.app{margin-inline-start:224px}.top{display:none}.bot{display:none}
+/* Mount Rainier behind the purple, as on the AI Tools Field Guide. Text sits on the darker side; the peak shows top right. */
+#hero{--v:75 46 131;color:#fff;padding-top:12px;background:linear-gradient(180deg,rgb(var(--v)/0) 40%,rgb(var(--v)/.84) 90%),linear-gradient(90deg,rgb(var(--v)) 22%,rgb(var(--v)/.84) 52%,rgb(var(--v)/.52) 82%),url(rainier.webp) 100% 12%/max(82%,900px) auto no-repeat var(--band)}
+[data-theme=dark] #hero{--v:55 32 98}#hero h1{padding:14px 0 24px}
+main{padding-top:28px}
 
-/* Status strip (one line that answers: am I on track, is sync healthy, what's next) */
-.strip{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:10px 0 0;}
-.st-chip{font-size:12px;padding:4px 11px;border-radius:999px;border:1px solid var(--b1);background:var(--s1);color:var(--t2);display:inline-flex;align-items:center;gap:7px;white-space:nowrap;}
-button.st-chip{cursor:pointer;}button.st-chip:hover{border-color:var(--b2);color:var(--t1);}
-.st-chip b{color:var(--t1);font-weight:600;}
-.dot{width:7px;height:7px;border-radius:50%;flex:0 0 auto;background:var(--t3);}
-.dot.good{background:var(--green);}.dot.warn{background:var(--amber);}.dot.bad{background:var(--red);}.dot.acc{background:var(--accent);}
-.strip .st-spacer{flex:1;}
-.legend{margin-top:10px;background:var(--sunken);border:1px solid var(--b1);border-radius:var(--r);padding:12px 16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:9px 22px;font-size:12px;color:var(--t2);}
-.legend .it{display:flex;align-items:center;gap:9px;}
-.legend .sw{flex:0 0 auto;display:inline-flex;align-items:center;min-width:44px;justify-content:center;}
-.lock-bar{background:var(--rs);border:1px solid var(--red);}
-.lock-bar code{font-family:'DM Mono',monospace;font-size:12px;background:var(--s2);padding:1px 5px;border-radius:4px;}
-.sechd .note,.ug-label .note{font-size:12px;font-weight:400;color:var(--t3);}
-.tag.edited{border-style:dashed;}
-.live-ic{background:color-mix(in srgb,var(--cc) 18%,transparent);}
-.chip.live{background:color-mix(in srgb,var(--cc) 15%,transparent);color:var(--cc);}
-.mrow.live-past{opacity:.72;}
-.mrow.ses-opt .mname{font-weight:400;}
-.pill-warn{background:var(--as2);color:var(--amber);}
-.sub-hd{padding:7px 14px 5px;font-size:11px;color:var(--t3);border-bottom:1px solid var(--b1);background:var(--sunken);}
+/* The count */
+.big{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 28px;align-items:center;padding:16px 0 20px;width:100%}
+.big em{font:500 clamp(96px,13vw,168px)/.82 var(--serif);color:var(--gold);padding-bottom:.08em}
+.big strong{display:block;font:600 clamp(25px,3.2vw,42px)/1.18 var(--serif);text-wrap:balance}.big.long strong{font-size:clamp(21px,2.4vw,30px)}
+.big p{margin-top:10px;color:#e8e0f4;max-width:46ch}.big p button{color:var(--goldt);font-weight:600;min-height:44px}
+/* The quarter line */
+.line{display:grid;position:relative;padding:4px 0 18px}.line::before{content:"";position:absolute;top:26px;inset-inline:0;height:1px;background:#9d88c7}
+.line button{position:relative;display:grid;justify-items:center;align-content:start;gap:3px;min-height:74px;padding-top:15px;font-size:13px;color:#ddd3ee;text-align:center;line-height:1.2}
+.line button::before{content:"";width:13px;height:13px;border-radius:50%;background:var(--band);border:1.5px solid #c4b4e2;margin-bottom:6px}
+.line .past::before{background:#c4b4e2}.line .now::before{background:var(--gold);border-color:var(--gold)}
+.line [aria-pressed=true]{color:#fff;font-weight:600}.line [aria-pressed=true]::before{outline:2px solid var(--gold);outline-offset:3px}
+.line u{text-decoration:none;color:var(--goldt);font-weight:500}
 
-/* Banners */
-.banner{margin-top:10px;border-radius:var(--r);padding:10px 14px;display:flex;align-items:flex-start;gap:10px;}
-.announce-bar{background:var(--accs);border:1px solid var(--accent);}
-.due-bar{background:var(--rs);border:1px solid var(--red);}
-.banner-t{font-size:13px;flex:1;}
-.banner-meta{font-size:11px;color:var(--t3);margin-top:2px;}
-.link-btn{font-size:12px;color:var(--accent);background:transparent;border:none;cursor:pointer;white-space:nowrap;}
-.pin-empty{margin-top:10px;font-size:12px;color:var(--t3);background:transparent;border:1px dashed var(--b2);border-radius:var(--r);padding:7px 14px;cursor:pointer;width:100%;}
-.pin-empty:hover{border-color:var(--accent);color:var(--accent);}
+/* Sections and rows */
+.cols{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:40px}.cols>div>section+section{margin-top:36px}
+.hd{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.panel1{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 20px 6px}
+.day{font-size:14px;font-weight:600;padding:16px 0 2px;color:var(--t3)}.day.late{color:var(--red)}
+.row{display:flex;align-items:flex-start;border-bottom:1px solid var(--line)}.panel1 ul:last-child .row:last-child{border-bottom:0}
+.ck{width:44px;min-height:56px;display:grid;place-items:center start;flex:none}.ck svg{width:26px;height:26px;grid-area:1/1}
+.ck circle{fill:none;stroke:var(--ctl);stroke-width:2}.ck path{stroke:var(--on);stroke-width:2.6;fill:none;opacity:0}
+.ck[aria-checked=true] circle{fill:var(--accent);stroke:var(--accent)}.ck[aria-checked=true] path{opacity:1}
+.ck.half circle{stroke:var(--accent);stroke-width:3}.ck.half::after{content:"";grid-area:1/1;width:10px;height:10px;border-radius:50%;background:var(--accent);margin-inline-start:8px}
+.it{flex:1;padding:9px 0 11px;display:block;min-height:56px}.it b{font-weight:500;display:block;line-height:1.35;overflow-wrap:anywhere}.it span{font-size:14px;color:var(--t3)}.it:hover b{text-decoration:underline;text-underline-offset:3px}
+.it .meta{display:flex;flex-wrap:wrap;gap:0 14px}.it .bad{color:var(--red)}.row.done .it b{color:var(--t3);text-decoration:line-through}
+.new{background:var(--tint);color:var(--ink)!important;border-radius:4px;padding:0 6px;font-weight:600}
+.cd{display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:7px;background:var(--cc,var(--other))}
+.k-macro{--cc:var(--macro)}.k-ma{--cc:var(--ma)}.k-strat{--cc:var(--strat)}.k-cons{--cc:var(--cons)}.k-mktg{--cc:var(--mktg)}.k-other{--cc:var(--other)}.k-p6{--cc:var(--p6)}.k-p7{--cc:var(--p7)}.k-p8{--cc:var(--p8)}
+.cb{font-weight:600}.cb::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:7px;background:var(--cc)}
+.fold{width:100%;min-height:48px;display:flex;justify-content:space-between;align-items:center;font-weight:500;color:var(--accent);gap:10px}.fold svg{width:18px;flex:none;stroke:currentColor;fill:none;stroke-width:2}.fold[aria-expanded=true] svg{transform:rotate(180deg)}
+.ev{display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+.ev time{font-weight:600;line-height:1.2}.ev time small{display:block;font-weight:400;color:var(--t3);font-size:13px}.ev b{font-weight:500}.ev.off b,.ev.off time{color:var(--t3)}.ev.x b{text-decoration:line-through}
+.ev .t{font-weight:500;min-height:44px;margin:-10px 0 -6px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}.ev .t:hover{text-decoration-color:currentColor}
+.pill{font-size:13px;font-weight:600;background:var(--tint);border-radius:4px;padding:1px 7px;margin-inline-start:8px}
+.act{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}.act b{font-weight:500}
+.per{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}.per.l{grid-template-columns:64px minmax(0,1fr) auto;padding:4px 0}.per b{font-weight:500}.avs{display:flex;gap:4px;margin-top:4px}
+.note1{padding:14px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.notice{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;background:var(--tint);border-radius:8px;padding:12px 16px;margin-bottom:16px}.notice>div{flex:1 1 260px;overflow-wrap:anywhere}.notice.err{background:var(--redbg)}
+.empty{padding:20px 0;color:var(--t3)}.wk{margin-top:30px}.wk p{padding:8px 0 0 44px}
 
-/* Search + filters */
-.search-wrap{position:relative;margin-top:10px;}
-.search-input{width:100%;background:var(--s2);border:1px solid var(--b1);border-radius:var(--r);padding:9px 36px;font-size:14px;color:var(--t1);outline:none;}
-.search-input:focus{border-color:var(--accent);}
-.search-input::placeholder{color:var(--t3);}
-.sicon{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:14px;pointer-events:none;}
-.sclear{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:transparent;border:none;cursor:pointer;color:var(--t3);font-size:20px;display:none;}
-.filterbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px;}
-.fchip{font-size:12px;padding:4px 11px;border-radius:20px;border:1px solid var(--b1);background:transparent;cursor:pointer;color:var(--t2);display:inline-flex;align-items:center;gap:6px;}
-.fchip:hover{border-color:var(--b2);color:var(--t1);}
-.fchip.on{background:var(--s3);border-color:var(--b2);color:var(--t1);}
-.fdot{width:8px;height:8px;border-radius:50%;background:var(--cc);}
-.fsep{flex:1;}
-.toggle{font-size:12px;color:var(--t2);display:inline-flex;align-items:center;gap:6px;cursor:pointer;user-select:none;}
-.toggle input{accent-color:var(--accent);}
-
-/* Tabs */
-.tabs{display:flex;border-bottom:1px solid var(--b1);margin-top:10px;overflow-x:auto;scrollbar-width:none;}
-.tabs::-webkit-scrollbar{display:none;}
-.tab{padding:9px 13px;font-size:13px;font-weight:500;color:var(--t3);border:none;background:transparent;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;}
-.tab:hover{color:var(--t2);}
-.tab.on{color:var(--t1);border-bottom-color:var(--accent);}
-.tab-badge{display:inline-flex;align-items:center;justify-content:center;min-width:16px;height:16px;padding:0 4px;background:var(--red);color:#fff;border-radius:8px;font-size:9px;font-weight:700;margin-left:4px;vertical-align:middle;}
-
-/* Course colors */
-.k-p6{--cc:#c084fc;}.k-p7{--cc:#facc15;}.k-p8{--cc:#4ade80;}[data-theme=light] .k-p6{--cc:#7e22ce;}[data-theme=light] .k-p7{--cc:#a16207;}[data-theme=light] .k-p8{--cc:#15803d;}
-.k-macro{--cc:var(--macro);}.k-ma{--cc:var(--ma);}.k-strat{--cc:var(--strat);}.k-cons{--cc:var(--cons);}.k-mktg{--cc:var(--mktg);}.k-other{--cc:var(--other);}
-.cb{font-size:10px;padding:2px 8px;border-radius:20px;font-weight:600;color:var(--cc);background:color-mix(in srgb,var(--cc) 15%,transparent);white-space:nowrap;}
-
-/* Layout pieces */
-.wnav-row{display:flex;align-items:center;gap:8px;padding:16px 0 0;}
-.nb{background:var(--s2);border:1px solid var(--b1);border-radius:var(--rsm);padding:5px 14px;font-size:14px;cursor:pointer;color:var(--t2);}
-.nb:hover:not(:disabled){background:var(--s3);color:var(--t1);}
-.nb:disabled{opacity:.3;cursor:default;}
-.wtitle{flex:1;text-align:center;font-size:17px;font-weight:600;}
-.wrange{font-size:13px;color:var(--t3);font-weight:400;margin-left:6px;}
-.sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px;}
-.scard{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r);padding:12px 14px;box-shadow:var(--shadow);}
-.slbl{font-size:12px;color:var(--t3);margin-bottom:2px;}
-.sval{font-size:24px;font-weight:700;letter-spacing:-.5px;}
-.sval small{font-size:13px;color:var(--t3);font-weight:500;}
-.prow{margin-top:10px;}
-.pmeta{display:flex;justify-content:space-between;font-size:12px;color:var(--t3);margin-bottom:4px;}
-.prog{height:4px;background:var(--s3);border-radius:2px;overflow:hidden;}
-.pf{height:100%;background:var(--accent);border-radius:2px;transition:width .4s;}
-.pf.full{background:var(--green);}
-.sec{margin-top:18px;}
-.sechd{font-size:13px;font-weight:600;color:var(--t2);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;}
-.sechd .acts{display:flex;gap:6px;flex-wrap:wrap;}
-.card{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r);box-shadow:var(--shadow);}
-.course-sec{border-left:3px solid var(--cc);}
-.empty{text-align:center;padding:2.5rem 1rem;font-size:14px;color:var(--t3);}
-.wk-grid{display:grid;grid-template-columns:1fr;gap:0 22px;}
-@media(max-width:979px){.wk-main{order:-1;}}
-@media(min-width:980px){.wk-grid{grid-template-columns:340px minmax(0,1fr);}.wk-side .sec:first-child{margin-top:16px;}}
-
-/* Leader */
-.lcard{padding:14px;display:flex;align-items:center;gap:12px;}
-.lname{font-size:16px;font-weight:600;}
-.lsub{font-size:12px;color:var(--t2);margin-top:2px;}
-.ln-box{border-top:1px solid var(--b1);padding:10px 14px;}
-.ln-content{font-size:13px;line-height:1.6;white-space:pre-wrap;}
-.ln-meta{font-size:11px;color:var(--t3);margin-top:4px;}
-.av{border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;}
-.mav{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;font-size:7px;font-weight:700;vertical-align:middle;flex-shrink:0;}
-.badge{font-size:10px;padding:2px 8px;border-radius:20px;font-weight:600;display:inline-block;background:var(--accs);color:var(--accent);}
-
-/* Meetings */
-.mrow{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--b1);}
-.mrow:last-child{border-bottom:none;}
-.mrow.cancelled .mname{text-decoration:line-through;color:var(--t3);}
-.micon{width:30px;height:30px;border-radius:var(--rsm);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;background:var(--ss);}
-.minfo{flex:1;min-width:0;}
-.mname{font-size:14px;font-weight:500;}
-.mtime{font-size:12px;color:var(--t3);margin-top:1px;}
-.pill{font-size:10px;padding:2px 7px;border-radius:10px;font-weight:600;margin-left:6px;vertical-align:middle;}
-.pill-soon{background:var(--gs);color:var(--green);}
-.pill-now{background:var(--green);color:#fff;}
-.join{font-size:11px;background:#6264a7;color:#fff;padding:4px 10px;border-radius:10px;text-decoration:none;font-weight:500;white-space:nowrap;}
-
-/* Team grid */
-.team-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
-.tg-cell{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r);padding:9px 11px;display:flex;align-items:center;gap:9px;position:relative;}
-.tg-cell.blocked{border-color:var(--red);}
-.tg-name{font-size:13px;font-weight:500;}
-.tg-stat{font-size:11px;color:var(--t3);}
-.odot{position:absolute;left:31px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--green);border:2px solid var(--s1);}
-
-/* Assignment rows */
-.arow{padding:10px 14px;border-bottom:1px solid var(--b1);}
-.arow:last-child{border-bottom:none;}
-.arow.done .aname{color:var(--t3);text-decoration:line-through;}
-.arow.reading .aname{font-weight:400;color:var(--t2);}
-.arow.blocked{box-shadow:inset 3px 0 0 var(--red);background:color-mix(in srgb,var(--red) 5%,transparent);}
-.arow.flash{animation:flash 1.6s ease-out;}
-@keyframes flash{0%{background:var(--accs);}100%{background:transparent;}}
-.atop{display:flex;align-items:flex-start;gap:10px;}
-.atop input[type=checkbox]{width:17px;height:17px;flex-shrink:0;margin-top:2px;cursor:pointer;accent-color:var(--accent);}
-.abody{flex:1;min-width:0;}
-.aname{font-size:14px;font-weight:500;line-height:1.4;word-break:break-word;}
-.ameta{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-top:5px;}
-.more{background:transparent;border:1px solid transparent;border-radius:var(--rsm);color:var(--t3);cursor:pointer;font-size:16px;line-height:1;padding:2px 7px;flex-shrink:0;}
-.more:hover,.more.on{border-color:var(--b2);color:var(--t1);}
-.tag{font-size:10px;padding:2px 7px;border-radius:20px;font-weight:600;border:1px solid var(--b2);color:var(--t2);white-space:nowrap;}
-.tag.team{border-color:transparent;background:var(--as2);color:var(--amber);}
-.tag.graded{border-color:var(--b2);color:var(--t1);}
-.due{font-size:11px;white-space:nowrap;}
-.due.over{color:var(--red);font-weight:600;}.due.today{color:var(--orange);font-weight:700;}.due.soon{color:var(--amber);}.due.later,.due.ok{color:var(--t3);}
-.doneby{font-size:11px;color:var(--green);display:inline-flex;align-items:center;gap:4px;}
-.ppl{display:inline-flex;align-items:center;gap:1px;}
-.pplc{font-size:10px;color:var(--t3);margin-left:4px;}
-.spill{font-size:10px;padding:2px 8px;border-radius:20px;border:1px solid var(--b2);cursor:pointer;white-space:nowrap;background:transparent;color:var(--t3);}
-.sp-working{background:var(--ss);color:var(--sky);border-color:transparent;}
-.sp-review{background:var(--as2);color:var(--amber);border-color:transparent;}
-.otag{font-size:11px;color:var(--sky);background:var(--ss);padding:1px 7px 1px 2px;border-radius:10px;display:inline-flex;align-items:center;gap:4px;}
-.link-chip{font-size:11px;color:var(--sky);background:var(--ss);padding:1px 8px;border-radius:10px;text-decoration:none;}
-.link-chip:hover{text-decoration:underline;}
-.blocked-pill{font-size:10px;padding:2px 8px;border-radius:20px;background:var(--rs);color:var(--red);font-weight:600;}
-.grade-chip{font-size:11px;background:var(--gs);color:var(--green);padding:1px 8px;border-radius:10px;font-weight:600;}
-.meta-mini{font-size:11px;color:var(--t3);}
-.new-pill{font-size:9px;background:var(--accent);color:#fff;padding:1px 6px;border-radius:10px;font-weight:700;margin-left:6px;vertical-align:middle;}
-.expand{margin:8px 0 2px 27px;padding-top:8px;border-top:1px dashed var(--b1);}
-.actbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
-.nbtn{font-size:12px;background:transparent;border:1px solid var(--b1);border-radius:20px;padding:3px 10px;cursor:pointer;color:var(--t2);}
-.nbtn:hover{border-color:var(--b2);color:var(--t1);}
-.nbtn.on{background:var(--s3);color:var(--t1);border-color:var(--b2);}
-.nbtn.danger{color:var(--red);}
-.nbtn.good{color:var(--green);border-color:var(--green);}
-.panel{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
-.inp{background:var(--s2);border:1px solid var(--b2);border-radius:var(--rsm);padding:6px 10px;font-size:13px;color:var(--t1);outline:none;min-width:0;}
-.inp:focus{border-color:var(--accent);}
-.inp.grow{flex:1;}
-.inp.num{width:70px;text-align:center;}
-textarea.inp{width:100%;min-height:60px;resize:vertical;}
-.pbtn-sm{background:var(--accent);border:none;border-radius:var(--rsm);padding:6px 12px;font-size:12px;color:#fff;cursor:pointer;white-space:nowrap;}
-.pbtn-sm:hover{background:var(--acc2);}
-.op{font-size:12px;padding:3px 10px 3px 3px;border-radius:20px;border:1px solid var(--b2);background:transparent;cursor:pointer;color:var(--t2);display:inline-flex;align-items:center;gap:5px;}
-.op:hover{background:var(--s3);color:var(--t1);}
-.stars{display:inline-flex;gap:1px;}
-.star{font-size:15px;opacity:.25;cursor:pointer;background:none;border:none;color:var(--amber);padding:0 1px;}
-.star.on{opacity:1;}
-.cthread{margin-top:10px;}
-.citem{background:var(--s2);border:1px solid var(--b1);border-radius:var(--rsm);padding:7px 10px;margin-bottom:5px;}
-.ctext{font-size:13px;line-height:1.5;white-space:pre-wrap;}
-.cmeta{font-size:11px;color:var(--t3);margin-top:3px;display:flex;align-items:center;gap:6px;}
-.cdel{background:transparent;border:none;cursor:pointer;color:var(--t3);font-size:11px;}
-.cdel:hover{color:var(--red);}
-.privnote{margin:6px 0 0 27px;background:var(--as2);border-radius:var(--rsm);padding:6px 10px;font-size:12px;color:var(--t2);white-space:pre-wrap;}
-.privnote b{color:var(--amber);font-weight:600;}
-
-/* Upcoming groups */
-.ugroup{margin-top:18px;}
-.ug-label{font-size:13px;font-weight:600;padding-bottom:6px;margin-bottom:8px;display:flex;justify-content:space-between;}
-.ug-over .ug-label{color:var(--red);}.ug-today .ug-label{color:var(--orange);}.ug-week .ug-label{color:var(--amber);}.ug-next .ug-label,.ug-later .ug-label{color:var(--t2);}.ug-done .ug-label{color:var(--green);}
-
-/* Schedule */
-.srow{display:flex;gap:12px;padding:12px 14px;border-bottom:1px solid var(--b1);align-items:flex-start;cursor:pointer;}
-.srow:last-child{border-bottom:none;}
-.srow:hover{background:var(--s2);}
-.srow.cur{background:var(--accs);box-shadow:inset 3px 0 0 var(--accent);}
-.wn{font-size:12px;font-weight:600;color:var(--t3);min-width:28px;padding-top:4px;font-family:'DM Mono',monospace;}
-.srow.cur .wn{color:var(--accent);}
-.sbody{flex:1;min-width:0;}
-.sldr{font-size:14px;font-weight:600;}
-.srng{font-size:12px;color:var(--t3);margin:1px 0 5px;}
-.schips{display:flex;gap:5px;flex-wrap:wrap;}
-.chip{font-size:11px;padding:2px 8px;border-radius:20px;background:var(--ss);color:var(--sky);}
-.chip.x{text-decoration:line-through;opacity:.5;}
-.prog-sm{height:3px;background:var(--s3);border-radius:2px;margin-top:7px;overflow:hidden;}
-.wkhead{display:flex;align-items:center;gap:10px;padding:11px 14px;cursor:pointer;background:transparent;border:none;width:100%;text-align:left;color:var(--t1);}
-.wkhead:hover{background:var(--s2);}
-.wkhead .wt{flex:1;font-size:14px;font-weight:600;}
-.wkhead .wc{font-size:12px;color:var(--t3);}
-
-/* Activity */
-.actrow{display:flex;gap:10px;padding:9px 14px;border-bottom:1px solid var(--b1);align-items:flex-start;}
-.actrow:last-child{border-bottom:none;}
-.act-txt{font-size:13px;color:var(--t2);flex:1;line-height:1.45;}
-.act-txt strong{color:var(--t1);font-weight:600;}
-.act-time{font-size:11px;color:var(--t3);white-space:nowrap;}
+/* Buttons and fields */
+.btn,.nbtn,.pbtn-sm{min-height:44px;padding:0 16px;border-radius:8px;font-weight:500;font-size:15px;background:var(--soft);color:var(--accent);display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;border:0}
+.btn:hover,.nbtn:hover{box-shadow:inset 0 0 0 1px var(--accent)}.bacc,.pbtn-sm{background:var(--accent);color:var(--on)}.btn:disabled{opacity:.5;cursor:default}.danger,.bdanger{color:var(--red)!important}.stuck{background:var(--redbg);color:var(--red)}
+.btns,.macts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.link-btn{color:var(--accent);font-weight:500;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+.inp{min-height:44px;border:1px solid var(--ctl);border-radius:8px;background:var(--bg);padding:0 12px;font-size:16px;max-width:100%}.inp.grow{flex:1 1 180px}.inp.num{width:92px}textarea.inp{width:100%;padding:10px 12px;min-height:76px;resize:vertical;display:block}input[type=file].inp{padding:9px 12px}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);flex:none}
+.tools{display:flex;flex-wrap:wrap;gap:10px}.tools input{flex:1 1 220px}.tools .seg{flex:0 1 auto}
+.seg{display:flex;background:var(--soft);border-radius:8px}.seg button{min-height:44px;padding:0 12px;border-radius:8px;font-weight:500;flex:1 0 auto;text-align:center;white-space:nowrap}.seg [aria-pressed=true]{background:var(--accent);color:var(--on)}
+.panel{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
 
 /* Polls */
-.poll-card{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r);padding:14px 16px;margin-bottom:10px;}
-.poll-q{font-size:15px;font-weight:600;margin-bottom:10px;}
-.poll-opt{display:grid;grid-template-columns:minmax(120px,auto) 1fr 40px 18px;align-items:center;gap:10px;padding:6px 0;}
-.poll-bar-wrap{background:var(--s2);border-radius:4px;height:7px;overflow:hidden;}
-.poll-bar{height:100%;background:var(--accent);border-radius:4px;transition:width .4s;}
-.poll-btn{font-size:13px;padding:5px 14px;border-radius:20px;border:1px solid var(--b2);background:transparent;cursor:pointer;color:var(--t2);text-align:left;}
-.poll-btn:hover{border-color:var(--accent);color:var(--t1);}
-.poll-btn.voted{background:var(--accent);border-color:var(--accent);color:#fff;}
-.poll-voters{font-size:11px;color:var(--t3);grid-column:1/-1;margin-top:-4px;}
-.poll-meta{font-size:12px;color:var(--t3);margin-top:8px;}
+.opt{width:100%;min-height:44px;margin-top:6px;background:var(--soft);border-radius:6px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 12px}.opt i{position:absolute;inset:0 auto 0 0;background:var(--accent);opacity:.24}.opt span{position:relative;font-weight:500}.opt[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--accent)}
 
-/* Guide */
-.gsec{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r);padding:16px 18px;margin-top:12px;}
-.gsec h3{font-size:15px;font-weight:600;margin-bottom:8px;}
-.grow{display:flex;gap:12px;padding:7px 0;border-bottom:1px solid var(--b1);font-size:14px;}
-.grow:last-child{border-bottom:none;}
-.gicon{width:24px;text-align:center;flex-shrink:0;}
-.glabel{font-weight:500;}
-.gdesc{font-size:13px;color:var(--t2);line-height:1.5;}
-.kbd{display:inline-block;background:var(--s2);border:1px solid var(--b2);border-radius:4px;padding:1px 6px;font-family:'DM Mono',monospace;font-size:11px;color:var(--t2);}
+/* Windows. Everything opens as a panel on the right, or a sheet from the bottom on phones. */
+.overlay{position:fixed;inset:0;background:rgba(18,10,32,.62);z-index:100;display:none;justify-content:flex-end}.overlay.show{display:flex}
+.modal{background:var(--bg);width:480px;max-width:100%;height:100%;overflow-y:auto;padding:22px 24px 36px;overscroll-behavior:contain}.modal:focus{outline:0}
+.overlay.mid{align-items:center;justify-content:center;padding:16px}.mid .modal{height:auto;max-height:92vh;border-radius:12px;width:440px}
+.modal-t{font-size:24px;line-height:1.25;margin-bottom:6px}.modal-s{color:var(--t3);margin-bottom:16px}.mh{display:flex;justify-content:space-between;align-items:center;margin:-10px -10px 4px 0}
+.xb{width:44px;height:44px;display:grid;place-items:center;flex:none}.xb svg{width:22px;stroke:currentColor;stroke-width:2.2}
+.modal section{margin-top:24px}.modal section h3{margin-bottom:8px}
+.sg{border-top:1px solid var(--line);padding:18px 0}.sg-t{font-weight:600;margin-bottom:10px}.sg-r{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin-bottom:10px;min-height:44px}.sg-l{flex:1 1 130px;color:var(--t2)}
+.sg-r input:not([type]),.sg-r input[type=text]{flex:1 1 180px}.hint,.meta-mini{font-size:14px;color:var(--t3)}.hint{margin-top:8px}
+.pgrid{display:grid;gap:8px;margin-top:14px}.pbtn{display:flex;align-items:center;gap:12px;min-height:52px;padding:0 12px;border:1px solid var(--line);border-radius:8px;width:100%;font-weight:500}.pbtn:hover{background:var(--soft)}
+.mn{display:flex;width:100%;min-height:56px;flex-direction:column;justify-content:center;border-bottom:1px solid var(--line);padding:8px 0}.mn b{font-weight:500}.mn:hover b{text-decoration:underline;text-underline-offset:3px}
+.hit{display:flex;width:100%;min-height:48px;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:6px 0}.hit b{font-weight:500}.hit>span{flex:none}
+.cm{padding:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}.cm .cmh{white-space:normal;display:flex;align-items:center;gap:8px}.cm b{font-weight:600}
+.stars{display:inline-flex}.star{width:44px;height:44px;text-align:center;font-size:22px;color:var(--ctl)}.star.on{color:var(--accent)}
+.gsec{margin-top:28px;max-width:760px}.gsec dl{margin:0}.gsec dt{font-weight:500;padding-top:12px}.gsec dd{margin:0;color:var(--t2);padding-bottom:12px;border-bottom:1px solid var(--line)}
+.kbd{display:inline-block;background:var(--soft);border-radius:4px;padding:0 7px;font-weight:600;font-size:14px}
+#imp-preview table{width:100%;border-collapse:collapse;font-size:14px}#imp-preview td,#imp-preview th{padding:6px 4px;text-align:start}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:999;display:none}
+.toast{position:fixed;bottom:24px;inset-inline:16px;margin:auto;width:fit-content;max-width:min(460px,calc(100% - 32px));background:var(--ink);color:var(--bg);border-radius:8px;padding:12px 18px;z-index:300;opacity:0;visibility:hidden;transition:opacity .2s;display:flex;align-items:center;gap:10px}.toast.show{opacity:1;visibility:visible}.toast button{min-height:44px;margin:-10px -8px -10px 0;padding:0 10px;font-weight:600;text-decoration:underline}
 
-/* Modals */
-.overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:100;display:none;align-items:center;justify-content:center;backdrop-filter:blur(5px);padding:16px;}
-.overlay.show{display:flex;}
-.modal{background:var(--s1);border:1px solid var(--b2);border-radius:var(--rlg);padding:22px;max-width:520px;width:100%;max-height:90vh;overflow-y:auto;}
-.modal-t{font-size:17px;font-weight:700;margin-bottom:4px;}
-.modal-s{font-size:13px;color:var(--t2);margin-bottom:14px;line-height:1.6;}
-.macts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;}
-.btn{padding:8px 16px;border-radius:var(--rsm);font-size:13px;font-weight:500;cursor:pointer;border:none;}
-.bacc{background:var(--accent);color:#fff;}.bacc:hover{background:var(--acc2);}
-.bghost{background:var(--s2);color:var(--t2);border:1px solid var(--b2);}.bghost:hover{color:var(--t1);}
-.bdanger{background:transparent;color:var(--red);border:1px solid var(--red);}
-.sg{border:1px solid var(--b1);border-radius:var(--r);padding:14px 16px;margin-bottom:10px;}
-.sg-t{font-size:14px;font-weight:600;margin-bottom:10px;}
-.sg-r{display:flex;align-items:center;gap:12px;margin-bottom:8px;}
-.sg-r:last-child{margin-bottom:0;}
-.sg-l{font-size:13px;color:var(--t2);flex:1;}
-.hint{font-size:12px;color:var(--t3);margin-top:6px;line-height:1.5;}
-.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:14px;}
-.pbtn{display:flex;align-items:center;gap:9px;padding:10px;border:1px solid var(--b1);border-radius:var(--r);background:transparent;cursor:pointer;width:100%;color:var(--t1);font-size:14px;font-weight:500;}
-.pbtn:hover{background:var(--s2);border-color:var(--b2);}
-
-#confetti{position:fixed;inset:0;pointer-events:none;z-index:999;display:none;}
-.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));right:20px;background:var(--s1);border:1px solid var(--b2);border-radius:var(--r);padding:11px 16px;font-size:13px;z-index:300;transform:translateY(90px);opacity:0;transition:.3s;max-width:320px;box-shadow:0 6px 24px rgba(0,0,0,.3);}
-.toast.show{transform:translateY(0);opacity:1;}
-.tok{border-left:3px solid var(--green);}.terr{border-left:3px solid var(--red);}.tinfo{border-left:3px solid var(--accent);}.twarn{border-left:3px solid var(--amber);}
-
-@media(max-width:640px){
-  .sgrid{grid-template-columns:1fr 1fr;}
-  .sgrid .scard:last-child{grid-column:1/-1;}
-  .pgrid{grid-template-columns:1fr;}
-  .tab{padding:8px 9px;font-size:12px;}
-  .arow{padding:10px 12px;}
-  .expand{margin-left:0;}
-  .privnote{margin-left:0;}
-  .poll-opt{grid-template-columns:1fr 60px 34px 14px;}
-  .logo small{display:none;}
+@media(max-width:1000px) and (min-width:761px){#hero{background:linear-gradient(180deg,rgb(var(--v)/.6) 0,rgb(var(--v)/.9) 42%),url(rainier.webp) 60% 10%/115% auto no-repeat var(--band)}.cols{grid-template-columns:minmax(0,1fr)}.w{padding-inline:24px}}
+@media(max-width:760px){
+  body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}.w{padding-inline:16px}.side{display:none}.app{margin:0}h1{font-size:26px}
+  #hero{padding-top:env(safe-area-inset-top,0px);background:linear-gradient(180deg,rgb(var(--v)/.55) 0,rgb(var(--v)/.86) 84px,rgb(var(--v)/.93) 100%),url(rainier.webp) 30% 0/auto max(100%,300px) no-repeat var(--band)}#hero h1{padding:4px 0 16px}
+  .top{display:flex;align-items:center;min-height:52px;gap:8px}.top .brand{color:#fff;margin:0 auto 0 0;font-size:20px}.top .who{padding:0;min-width:44px;justify-content:flex-end}.top .who:hover{background:none}.top .av{background:#fff;color:#4b2e83}.top .sync{color:#ddd3ee;padding:0}
+  main{padding-top:14px}.cols{grid-template-columns:minmax(0,1fr);gap:34px}.panel1{margin-inline:-6px;padding:14px 14px 4px}
+  .big{gap:2px 16px;padding:4px 0 8px}.big em{font-size:92px}.line{padding-bottom:4px}.line button{min-height:58px}.line u{position:absolute;top:19px;width:5px;height:5px;font-size:0;border-radius:50%;background:var(--goldt)}.line .now u,.line .past u{display:none}
+  .bot{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;inset:auto 0 0;background:var(--panel);border-top:1px solid var(--line);z-index:50;padding-bottom:env(safe-area-inset-bottom,0px)}.bot button{min-height:60px;display:grid;place-items:center;align-content:center;gap:2px;font-size:13px;font-weight:500;color:var(--t3);position:relative}.bot svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.bot [aria-current]{color:var(--accent);font-weight:600}
+  .overlay:not(.mid){align-items:flex-end}.modal{width:100%;height:auto;max-height:92vh;max-height:92dvh;border-radius:16px 16px 0 0;padding:18px 18px calc(28px + env(safe-area-inset-bottom,0px))}
+  .toast{bottom:calc(76px + env(safe-area-inset-bottom,0px))}.tools .seg{flex:1 1 100%}.tools select{flex:1 1 140px}.wk p{padding-inline-start:0}
 }
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <canvas id="confetti"></canvas>
 
 <!-- Name picker -->
-<div class="overlay" id="picker">
+<div class="overlay mid" id="picker">
   <div class="modal" style="max-width:420px;">
     <div class="modal-t">Who are you?</div>
-    <div class="modal-s">Pick your name. Your checkmarks and comments are tagged to you, and your personal progress is saved under your name.</div>
+    <div class="modal-s">Pick your name. Your checkmarks and comments are saved under it.</div>
     <div class="pgrid" id="pgrid"></div>
   </div>
 </div>
 
 <!-- Team code gate -->
-<div class="overlay" id="gate">
+<div class="overlay mid" id="gate">
   <div class="modal" style="max-width:440px;">
     <div class="modal-t">Enter the Team 5 code</div>
     <div class="modal-s">The tracker’s data is locked to the team. Ask Tyler for the code. You only enter it once on each device.</div>
@@ -377,12 +192,12 @@ textarea.inp{width:100%;min-height:60px;resize:vertical;}
 <div class="overlay" id="set-modal">
   <div class="modal">
     <div class="modal-t">Settings</div>
-    <div class="modal-s">These sync to the whole team.</div>
+    <div class="modal-s">These apply to the whole team.</div>
     <div class="sg"><div class="sg-t">Default meeting times</div>
       <div class="sg-r"><span class="sg-l">Team time zone</span><select id="set-tz" class="inp"><option value="America/Los_Angeles">Pacific (PT)</option><option value="America/Denver">Mountain (MT)</option><option value="America/Chicago">Central (CT)</option><option value="America/New_York">Eastern (ET)</option></select></div>
       <div class="sg-r"><span class="sg-l">Wednesday sync</span><input type="time" id="set-wed" class="inp"/><select id="set-wed-d" class="inp"><option value="30">30 min</option><option value="45">45 min</option><option value="60">1 hr</option><option value="90">1.5 hr</option></select></div>
       <div class="sg-r"><span class="sg-l">Saturday session</span><input type="time" id="set-sat" class="inp"/><select id="set-sat-d" class="inp"><option value="30">30 min</option><option value="60">1 hr</option><option value="90">1.5 hr</option><option value="120">2 hr</option></select></div>
-      <div class="hint">Times are entered in this zone. Meetings then show in PT, CT, and ET for everyone. Defaults apply to every week; to move or cancel one meeting, use Edit on it in This Week.</div>
+      <div class="hint">Times are entered in this zone. Meetings then show in PT, CT, and ET for everyone. Defaults apply to every week; to move or cancel one meeting, tap its name on This week.</div>
     </div>
     <div class="sg"><div class="sg-t">Teams meeting link</div>
       <input type="url" id="set-link" class="inp" style="width:100%;" placeholder="https://teams.microsoft.com/l/meetup-join/..."/>
@@ -400,7 +215,7 @@ textarea.inp{width:100%;min-height:60px;resize:vertical;}
     <div class="sg"><div class="sg-t">Backup</div>
       <div class="macts" style="margin-top:0;"><button class="btn bghost" onclick="exportBackup()">Download a backup</button><button class="btn bghost" onclick="document.getElementById('restore-file').click()">Restore from a backup</button></div>
       <input type="file" id="restore-file" accept=".json" style="display:none;" onchange="restoreBackup(this.files[0]);this.value=''"/>
-      <div class="hint">Everything for every quarter, as one file. The free database plan has no backups of its own, so download one now and then. It includes grades, so keep it private.</div>
+      <div class="hint">Everything for every quarter, as one file. The free database plan has no backups of its own, so download one now and then. It includes team scores, and personal scores nobody has moved to their own device yet, so keep it private.</div>
     </div>
     <div class="sg"><div class="sg-t">Team code</div>
       <div class="hint" style="margin:0 0 8px;">This device is unlocked. The data can only be found with the team code.</div>
@@ -425,11 +240,11 @@ textarea.inp{width:100%;min-height:60px;resize:vertical;}
 <!-- Announcement -->
 <div class="overlay" id="ann-modal">
   <div class="modal">
-    <div class="modal-t">Team announcement</div>
-    <div class="modal-s">Pinned at the top for everyone until someone clears it.</div>
-    <textarea class="inp" id="ann-input" style="min-height:90px;" placeholder="Reminder: Blue Ocean draft due Sunday..."></textarea>
+    <div class="modal-t">Pin a message</div>
+    <div class="modal-s">It stays at the top of everyone’s week until someone clears it.</div>
+    <textarea class="inp" id="ann-input" style="min-height:90px;" placeholder="Reminder: team draft due Sunday"></textarea>
     <div class="macts">
-      <button class="btn bacc" onclick="saveAnnouncement()">Pin announcement</button>
+      <button class="btn bacc" onclick="saveAnnouncement()">Pin message</button>
       <button class="btn bghost" style="color:var(--red);" onclick="clearAnnouncement()">Clear</button>
       <button class="btn bghost" onclick="closeModal('ann-modal')">Cancel</button>
     </div>
@@ -440,7 +255,7 @@ textarea.inp{width:100%;min-height:60px;resize:vertical;}
 <div class="overlay" id="ln-modal">
   <div class="modal">
     <div class="modal-t" id="ln-title">Leader notes</div>
-    <div class="modal-s">Agenda, focus, who is taking what. Everyone sees this on This Week.</div>
+    <div class="modal-s">Agenda, focus, who is taking what. Everyone sees this on This week.</div>
     <textarea class="inp" id="ln-input" style="min-height:130px;" placeholder="This week we should focus on..."></textarea>
     <div class="macts">
       <button class="btn bacc" onclick="saveLeaderNotes()">Save notes</button>
@@ -454,9 +269,9 @@ textarea.inp{width:100%;min-height:60px;resize:vertical;}
   <div class="modal">
     <div class="modal-t">New poll</div>
     <div class="modal-s">Everyone votes in the tracker and sees results live.</div>
-    <input class="inp" id="poll-q" style="width:100%;margin-bottom:12px;" placeholder="Which night works for the country choice call?"/>
+    <input class="inp" id="poll-q" style="width:100%;margin-bottom:12px;" placeholder="Which night works for the team call?"/>
     <div id="poll-opts"></div>
-    <button class="nbtn" onclick="addPollOpt()" style="margin-top:6px;">+ Add option</button>
+    <button class="nbtn" onclick="addPollOpt()" style="margin-top:6px;">Add an option</button>
     <div class="macts">
       <button class="btn bacc" onclick="savePoll()">Post poll</button>
       <button class="btn bghost" onclick="closeModal('poll-modal')">Cancel</button>
@@ -495,7 +310,7 @@ textarea.inp{width:100%;min-height:60px;resize:vertical;}
 <div class="overlay" id="elec-modal">
   <div class="modal">
     <div class="modal-t">Which electives are you taking?</div>
-    <div class="modal-s">Team 5 shares Strategy and Macro. Electives are individual, so you only see the ones you pick, and “done” counts only include classmates in the same elective.</div>
+    <div class="modal-s">Your list only shows the ones you pick. Courses the whole team takes are always there.</div>
     <div class="sg" id="elec-list"></div>
     <div class="hint" id="elec-who"></div>
 
@@ -510,14 +325,14 @@ textarea.inp{width:100%;min-height:60px;resize:vertical;}
 <div class="overlay" id="cust-modal">
   <div class="modal">
     <div class="modal-t">Add an assignment</div>
-    <div class="modal-s">For anything not in the list, like MGMT 560 or Marketing Analytics work. It shows up for the whole team.</div>
+    <div class="modal-s">For anything that isn’t in the tracker yet. Everyone taking the course sees it.</div>
     <div class="sg">
       <div class="sg-r"><span class="sg-l">Course</span><select class="inp" id="cust-c"></select></div>
       <div class="sg-r"><span class="sg-l">Name</span><input class="inp" id="cust-n" style="flex:2;" placeholder="Submit: Client scoping memo"/></div>
       <div class="sg-r"><span class="sg-l">Due date</span><input type="date" class="inp" id="cust-due"/></div>
       <div class="sg-r"><span class="sg-l">Type</span><select class="inp" id="cust-t"><option value="team">Team deliverable (Team 5 in core courses, your elective group otherwise)</option><option value="ind">Individual, graded</option><option value="read">Reading or video</option></select></div>
     </div>
-    <div class="hint">Only Strategy and Macro team work gets one shared Team 5 checkbox. Elective group work is checked off by each person.</div>
+    <div class="hint">Team work in a course we all take gets one shared checkbox. Elective group work is checked off by each person.</div>
     <div class="macts">
       <button class="btn bacc" onclick="saveCustom()">Add assignment</button>
       <button class="btn bghost" onclick="closeModal('cust-modal')">Cancel</button>
@@ -525,49 +340,27 @@ textarea.inp{width:100%;min-height:60px;resize:vertical;}
   </div>
 </div>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status"></div>
 
-<div class="app">
-  <header>
-    <div class="logo">Team 5 <small id="qlabel">Hybrid MBA · Autumn 2026</small></div>
-    <div class="hright">
-      <button class="icon-btn" id="theme-btn" onclick="toggleTheme()" ondblclick="prefs.theme=null;savePrefs();applyTheme()">🌙</button>
-      <button class="icon-btn" onclick="openSettings()" title="Settings">⚙ Settings</button>
-      <button class="you-btn" onclick="openPicker()">
-        <div class="av" id="youdot" style="width:20px;height:20px;background:#333;font-size:8px;"></div>
-        <span id="youname">Pick name</span>
-      </button>
-    </div>
-  </header>
-
-  <div class="strip" id="strip"></div>
-
-  <div id="lock-banner"></div>
-  <div id="due-banner"></div>
-  <div id="ann-banner"></div>
-
-  <div class="search-wrap">
-    <span class="sicon">🔍</span>
-    <input class="search-input" id="search-input" placeholder="Search assignments (press /)" oninput="onSearch(this.value)"/>
-    <button class="sclear" id="sclear" onclick="clearSearch()" aria-label="Clear search">×</button>
-  </div>
-
-  <div class="filterbar" id="filterbar"></div>
-  <div id="legend-slot"></div>
-
-  <div class="tabs" id="tabs">
-    <button class="tab" data-tab="upcoming" onclick="sw('upcoming')">Upcoming</button>
-    <button class="tab" data-tab="week" onclick="sw('week')">This Week</button>
-    <button class="tab" data-tab="mine" onclick="sw('mine')">My Tasks</button>
-    <button class="tab" data-tab="schedule" onclick="sw('schedule')">Schedule</button>
-    <button class="tab" data-tab="all" onclick="sw('all')">All Work</button>
-    <button class="tab" data-tab="log" onclick="sw('log')">Activity<span class="tab-badge" id="new-badge" style="display:none;"></span></button>
-    <button class="tab" data-tab="polls" onclick="sw('polls')">Polls</button>
-    <button class="tab" data-tab="guide" onclick="sw('guide')">Guide</button>
-  </div>
-
-  <div id="view"></div>
+<div class="side">
+  <div class="brand">Team 5<small id="qlabel">Hybrid MBA</small></div>
+  <button class="find" onclick="openFind()">Search <span class="sm">Ctrl K</span></button>
+  <nav aria-label="Main" id="nav"></nav>
+  <div class="foot"><div class="sync" id="sync" role="status"></div><button class="who" onclick="openMenu()" id="you1"></button></div>
 </div>
+<div class="app">
+  <header id="hero"><div class="w"><div class="top"><div class="brand">Team 5</div><span class="sync" id="sync2"></span><button class="who" onclick="openMenu()" id="you2"></button></div><div id="herobody"></div></div></header>
+  <main class="w"><div id="notices"></div><div id="view"></div></main>
+</div>
+<nav class="bot" id="bot" aria-label="Main, phone"></nav>
+
+<div class="overlay" id="item-modal"><div class="modal" id="item-body"></div></div>
+<div class="overlay" id="menu-modal"><div class="modal" id="menu-body"></div></div>
+<div class="overlay" id="find-modal"><div class="modal">
+  <div class="mh"><div class="modal-t">Search</div><button class="xb" onclick="closeModal('find-modal')" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+  <input id="fq" class="inp" type="search" style="width:100%" placeholder="Assignment, week or course" aria-label="Search assignments, weeks and courses" oninput="renderHits()"/>
+  <div id="fr" style="margin-top:10px"></div>
+</div></div>
 
 <script>
 /* ================= CONFIG ================= */
@@ -663,7 +456,7 @@ const NW=()=>WEEKS.length;
 const RP=()=>`rooms/${ROOM}`;
 
 /* ================= STATE ================= */
-let db=null,me='',tab='upcoming',curW=1,searchQ='';
+let db=null,me='',tab='week',curW=1;
 let prefs={course:'all',readings:false,theme:null,mine:'todo',legend:false};
 const fb={state:{},personal:{},comments:{},links:{},blocked:{},grades:{},ratings:{},polls:{},
   settings:{},announce:{},leadernotes:{},meetings:{},custom:{},overrides:{},enroll:{},leaders:{},presence:{},log:[]};
@@ -708,15 +501,13 @@ const TS=()=>firebase.database.ServerValue.TIMESTAMP;
 const uk=n=>String(n).replace(/[\s.#$\[\]\/]+/g,'_');
 function esc(s){return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
 function first(n){return String(n||'').split(' ')[0];}
+function av(m,s){return `<span class="av">${m.init}</span>`;}
 function memOf(n){return MEM.find(m=>m.name===n);}
-function av(m,s){return `<div class="av" style="width:${s}px;height:${s}px;background:${m.bg};color:${m.cl};font-size:${Math.floor(s*.34)}px;">${m.init}</div>`;}
-function mAv(n){const m=memOf(n);return m?`<span class="mav" title="${esc(n)}" style="background:${m.bg};color:${m.cl};">${m.init}</span>`:'';}
 function leadStart(){return +(fb.settings.leaderStart??(QCFG||QA).lead0??4);}
 function rotLead(w){const st=leadStart();return MEM[((w-1)+st)%MEM.length];}
 function lead(w){const o=(fb.leaders||{})['w'+w]||((QCFG||QA).swaps||{})[w];return (o&&o!=='rotation'&&memOf(o))||rotLead(w);}
 function isSwapped(w){return lead(w).name!==rotLead(w).name;}
 function crs(c){return COURSES[c]||COURSES.OTHER;}
-function cBadge(c){const k=crs(c);return `<span class="cb k-${k.k}" title="${esc(c)} ${esc(k.full)}">${esc(k.s)}</span>`;}
 const isTeam=x=>x.t==='team'&&isCore(x.c);          // Team 5 deliverable: one shared checkbox
 const isElecTeam=x=>x.t==='team'&&!isCore(x.c);     // group work in an elective: each person checks their own
 const isLive=x=>/foster live/i.test(x.n);                // attendance, shown with meetings
@@ -744,13 +535,7 @@ function sessionsAll(forName){
   });
   return out.sort((p,q)=>p.start-q.start);
 }
-function sessionsFor(w){return sessionsAll().filter(x=>x.w===w&&iTake(x.c)&&(prefs.course==='all'||x.c===prefs.course));}
 function closuresFor(w){return CLOSURES.filter(c=>weekOf(c.d)===w);}
-function timeRange(x){
-  const pt=`${fmt12(x.a).replace(' ',' ')} to ${fmt12(x.b)} PT`;
-  if(VIEWER_TZ===DUE_TZ||!TZL[VIEWER_TZ])return pt;
-  return `${pt} (${fmtIn(x.start,VIEWER_TZ)} to ${fmtIn(x.end,VIEWER_TZ)} ${TZL[VIEWER_TZ]})`;
-}
 /* A team meeting that overlaps any Foster Live someone on the team has to attend */
 function meetConflicts(m){
   if(m.cancelled)return [];
@@ -785,22 +570,22 @@ function boot(){
   buildPicker();
   applyTheme();
   sw(tab,true);
-  if(me)updateYou();
+  document.querySelectorAll('.modal').forEach(m=>{m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.tabIndex=-1;const t=m.querySelector('.modal-t');m.setAttribute('aria-label',t?t.textContent:'Details');});
   setupKeyboard();
-  setInterval(()=>{updateMeetChip();if(['upcoming','week'].includes(tab))renderAll();},60000);
+  setInterval(renderAll,60000);
   setInterval(heartbeat,60000);
   document.addEventListener('input',e=>{if(e.target.classList&&e.target.classList.contains('keep'))e.target.dataset.dirty='1';});
   document.addEventListener('click',e=>{
     if(e.target.classList&&e.target.classList.contains('overlay')){
-      if(e.target.id==='picker'&&!me)return;
-      e.target.classList.remove('show');
+      if(e.target.id==='picker'&&!me||e.target.id==='gate')return;
+      closeModal(e.target.id);
     }
   });
 }
 function loadPrefs(){
   try{const d=JSON.parse(localStorage.getItem('t5q4u')||'{}');me=d.me||'';prefs={...prefs,...(d.prefs||{})};lastLogSeen=d.lastLogSeen||0;}catch(e){}
 
-  curW=detectWeek();tab=prefs.tab||'upcoming';
+  curW=detectWeek();tab=prefs.tab||'week';prefs.course='all';prefs.stat='any';
 }
 function savePrefs(){try{localStorage.setItem('t5q4u',JSON.stringify({me,prefs,lastLogSeen}));}catch(e){}}
 
@@ -814,7 +599,7 @@ function setupListeners(){
     const prev=fb.state;fb.state=v;
     if(loaded.state)Object.entries(v).forEach(([id,s])=>{
       if(s&&s.done&&s.doneBy&&s.doneBy!==me&&(s.doneTs||0)>bootTs&&!(prev[id]&&prev[id].done))
-        toast(`${first(s.doneBy)} completed ${BYID[id]?.n||'a team item'}`,'tinfo');
+        toast(`${first(s.doneBy)} completed ${label(id)}`,'tinfo');
     });
     loaded.state=true;checkCelebration();renderAll();
   });
@@ -822,7 +607,7 @@ function setupListeners(){
   L('comments',v=>{
     const prev=fb.comments;fb.comments=v;
     Object.entries(v).forEach(([id,th])=>Object.entries(th||{}).forEach(([cid,c])=>{
-      if(c.by!==me&&(c.ts||0)>bootTs&&!(prev[id]&&prev[id][cid]))toast(`${first(c.by)} commented on ${BYID[id]?.n||'an item'}`,'tinfo');
+      if(c.by!==me&&(c.ts||0)>bootTs&&!(prev[id]&&prev[id][cid]))toast(`${first(c.by)} commented on ${label(id)}`,'tinfo');
     }));
     renderAll();
   });
@@ -830,13 +615,13 @@ function setupListeners(){
   L('blocked',v=>{
     const prev=fb.blocked;fb.blocked=v;
     Object.entries(v).forEach(([id,b])=>{
-      if(b&&b.by!==me&&(b.ts||0)>bootTs&&!prev[id])toast(`${first(b.by)} is stuck on ${BYID[id]?.n||'an item'}`,'twarn');
+      if(b&&b.by!==me&&(b.ts||0)>bootTs&&!prev[id])toast(`${first(b.by)} is stuck on ${label(id)}`,'twarn');
     });
     renderAll();
   });
   L('grades',v=>{fb.grades=v;renderAll();});
   L('ratings',v=>{fb.ratings=v;renderAll();});
-  L('polls',v=>{fb.polls=v;if(tab==='polls')renderAll();});
+  L('polls',v=>{fb.polls=v;renderAll();});
   L('settings',v=>{fb.settings=v;updateMeetChip();renderAll();});
   L('announce',v=>{fb.announce=v;renderAll();});
   L('leadernotes',v=>{fb.leadernotes=v;renderAll();});
@@ -847,9 +632,9 @@ function setupListeners(){
   L('leaders',v=>{fb.leaders=v;renderAll();});
   sub$(db.ref(`${P}/log`).limitToLast(120),s=>{
     fb.log=Object.values(s.val()||{}).sort((a,b)=>(b.ts||0)-(a.ts||0));
-    updateBadge();if(tab==='log')renderAll();
+    if(tab==='team'){lastLogSeen=Date.now();savePrefs();}renderAll();
   },e=>dbFail(e,'log'));
-  sub$(db.ref(`${RP()}/presence`),s=>{fb.presence=s.val()||{};renderPresence();},()=>{});
+  sub$(db.ref(`${RP()}/presence`),s=>{fb.presence=s.val()||{};if(tab==='team'||isOpen('menu-modal'))renderAll();else renderPresence();},()=>{});
   sub$(db.ref(`${RP()}/qlist`),s=>{QLIST=s.val()||{};},()=>{});
 }
 function watchConnection(){
@@ -866,7 +651,6 @@ function heartbeat(){
   ref.onDisconnect().update({online:false,ts:TS()});
 }
 function onlineNames(){return new Set(Object.values(fb.presence).filter(p=>p&&p.online&&Date.now()-(p.ts||0)<180000).map(p=>p.name));}
-function renderPresence(){renderAll();}
 
 /* ================= CELEBRATION ================= */
 function weekComplete(w){const k=ALL.filter(x=>x.w===w&&isKey(x)&&mine(x));return k.length>0&&k.every(myDone);}
@@ -882,7 +666,7 @@ function launchConfetti(){
   if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const c=document.getElementById('confetti');c.style.display='block';
   const ctx=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
-  const p=Array.from({length:110},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.3,r:Math.random()*5+3,col:`hsl(${Math.random()*360},75%,60%)`,dx:(Math.random()-.5)*2.2,dy:Math.random()*3+2,rot:Math.random()*360}));
+  const p=Array.from({length:110},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.3,r:Math.random()*5+3,col:['#4b2e83','#b7a57a','#c8b3f1','#dccfa8'][Math.floor(Math.random()*4)],dx:(Math.random()-.5)*2.2,dy:Math.random()*3+2,rot:Math.random()*360}));
   let f=0;const a=setInterval(()=>{ctx.clearRect(0,0,c.width,c.height);p.forEach(q=>{q.y+=q.dy;q.x+=q.dx;q.rot+=3;ctx.save();ctx.translate(q.x,q.y);ctx.rotate(q.rot*Math.PI/180);ctx.fillStyle=q.col;ctx.fillRect(-q.r,-q.r/2,q.r*2,q.r);ctx.restore();});
     if(++f>170){clearInterval(a);ctx.clearRect(0,0,c.width,c.height);c.style.display='none';}},16);
 }
@@ -903,71 +687,7 @@ function meetingsFor(w){
   return out.sort((a,b)=>a.start-b.start);
 }
 function allMeetings(){return WEEKS.flatMap(w=>meetingsFor(w.n));}
-function localNote(m){
-  if(teamZones().includes(VIEWER_TZ)||VIEWER_TZ===teamTz())return '';
-  const t=m.start.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
-  return ` (${t} your time)`;
-}
-function meetWhen(m){
-  const now=Date.now();
-  if(m.start<=now&&m.end>now)return 'now';
-  const dd=Math.round((new Date(m.start.toDateString())-new Date(new Date().toDateString()))/864e5);
-  if(dd===0){const h=Math.floor((m.start-now)/36e5);return h<1?`in ${Math.max(1,Math.round((m.start-now)/6e4))}m`:`in ${h}h`;}
-  if(dd===1)return 'tomorrow';return `in ${dd}d`;
-}
 function updateMeetChip(){renderAll();}
-function renderStrip(){
-  const t=todayStr(),cw=detectWeek();
-  const pend=ALL.filter(x=>isKey(x)&&mine(x)&&!myDone(x));
-  const over=pend.filter(x=>x.due<t).length,soon=pend.filter(x=>{const d=dayDiff(x.due);return d>=0&&d<=7;}).length;
-  const teamOpen=ALL.filter(x=>isTeam(x)&&!fb.state[x.id]?.done&&dayDiff(x.due)<=7).length;
-  const nx=allMeetings().filter(m=>!m.cancelled&&m.end>Date.now())[0];
-  const on=[...onlineNames()];
-  const sync={gate:['warn','Enter the team code'],loading:['warn','Connecting'],live:['good','Synced live'],offline:['warn','Offline, changes will sync later'],locked:['bad','Team database locked'],nosdk:['bad','Sync blocked by this network']}[dbStatus];
-  const c=[];
-  c.push(`<span class="st-chip" title="Sync status"><span class="dot ${sync[0]}"></span>${sync[1]}</span>`);
-  c.push(`<button class="st-chip" onclick="goWk(${cw})"><span class="dot acc"></span>Week <b>${cw}</b> of ${NW()}</button>`);
-  if(me){
-    if(over)c.push(`<button class="st-chip" onclick="sw('upcoming')"><span class="dot bad"></span><b>${over}</b> overdue</button>`);
-    c.push(`<button class="st-chip" onclick="sw('upcoming')"><span class="dot ${soon?'warn':'good'}"></span><b>${soon}</b> due in 7 days</button>`);
-  }
-  if(me&&dbStatus==='live'&&!enrollOf(me))c.push(`<button class="st-chip" onclick="openElectives()"><span class="dot warn"></span>Choose your electives</button>`);
-  if(teamOpen)c.push(`<button class="st-chip" onclick="sw('week')"><span class="dot warn"></span><b>${teamOpen}</b> team item${teamOpen>1?'s':''} open</button>`);
-  if(nx){const w=meetWhen(nx);c.push(`<button class="st-chip" onclick="goWk(${nx.w})">📅 ${esc(nx.label)} <b>${w==='now'?'now':w}</b></button>`);}
-  const nl=sessionsAll().filter(x=>x.t==='live'&&iTake(x.c)&&x.end>Date.now()&&dayDiff(x.d)<=7)[0];
-  if(nl){const d=dayDiff(nl.d);c.push(`<button class="st-chip k-${crs(nl.c).k}" onclick="goWk(${nl.w})"><span class="dot" style="background:var(--cc)"></span>🎓 ${esc(crs(nl.c).s)} Foster Live <b>${d===0?'today':d===1?'tomorrow':fmtDay(nl.d,{weekday:'short'})} ${fmtIn(nl.start,VIEWER_TZ)}</b></button>`);}
-  c.push('<span class="st-spacer"></span>');
-  c.push(`<span class="st-chip" title="Online now">${on.length?on.map(n=>mAv(n)).join(''):''}${on.length?`${on.length} online`:'Nobody else online'}</span>`);
-  document.getElementById('strip').innerHTML=c.join('');
-}
-function meetRow(m){
-  const now=Date.now(),link=fb.settings.meetLink;
-  const soon=!m.cancelled&&m.start>now&&m.start-now<864e5;
-  const live=!m.cancelled&&m.start<=now&&m.end>now;
-  return `<div class="mrow${m.cancelled?' cancelled':''}">
-    <div class="micon">${m.icon||'⭐'}</div>
-    <div class="minfo">
-      <div class="mname">${esc(m.label)}${live?'<span class="pill pill-now">Now</span>':soon?'<span class="pill pill-soon">Soon</span>':''}${(()=>{const c=meetConflicts(m);return c.length?`<span class="pill pill-warn" title="Someone on the team has class then">Overlaps ${esc(c.join(', '))}</span>`:'';})()}</div>
-      <div class="mtime">${m.cancelled?'Cancelled this week':`${fmtDay(m.date)}, ${fmtDur(m.dur)}<br>${allZones(m.start)}${esc(localNote(m))}`}</div>
-    </div>
-    ${link&&!m.cancelled?`<a class="join" href="${esc(link)}" target="_blank" rel="noopener">Join</a>`:''}
-    <button class="nbtn" onclick="openMeet(${m.w},'${m.key}')">Edit</button>
-  </div>`;
-}
-function sesRow(x){
-  const now=Date.now(),k=crs(x.c),d=dayDiff(x.d),past=x.end<now,live=x.start<=now&&x.end>now;
-  const att=!!fb.personal[x.id]?.[uk(me)],opt=x.t!=='live';
-  const pill=live?'<span class="pill pill-now">Now</span>':d===0&&!past?'<span class="pill pill-soon">Today</span>':d===1?'<span class="pill pill-soon">Tomorrow</span>':'';
-  return `<div class="mrow${past?' live-past':''}${opt?' ses-opt':''}">
-    <div class="micon live-ic k-${k.k}">${x.t==='live'?'🎓':x.t==='oh'?'🙋':'📖'}</div>
-    <div class="minfo">
-      <div class="mname">${esc(k.s)} ${SES_LBL[x.t]}${opt?' <span class="meta-mini">optional</span>':''}${pill}</div>
-      <div class="mtime">${fmtDay(x.d)}, ${timeRange(x)}${INST[x.c]?`. ${esc(INST[x.c])}`:''}</div>
-    </div>
-    ${x.t==='live'&&(past||live)?`<button class="nbtn${att?' good':''}" onclick="togAttend('${x.id}')" title="Only for your own record. Not counted in progress.">${att?'✓ Attended':'Attended?'}</button>`:''}
-  </div>`;
-}
-function closureRow(c){return `<div class="mrow live-past"><div class="micon">🏛️</div><div class="minfo"><div class="mname">Campus closed</div><div class="mtime">${fmtDay(c.d)}, ${esc(c.n)}</div></div></div>`;}
 function togAttend(id){
   if(!ready())return;
   const r=db.ref(`${P}/personal/${id}/${uk(me)}`);
@@ -1094,9 +814,8 @@ function applyQuarter(cfg){
   try{privNotes=JSON.parse(localStorage.getItem(notesKey())||'{}');}catch(e){privNotes={};}
   if(prefs.course!=='all'&&!COURSES[prefs.course])prefs.course='all';
   curW=detectWeek();
-  document.title=`Team 5 Tracker | ${cfg.label}`;
-  document.getElementById('qlabel').textContent=`Hybrid MBA · ${cfg.label}`;
-  rebuildItems();setupListeners();renderAll();
+  document.getElementById('qlabel').textContent=cfg.label;
+  _sc.k='';qText='';rebuildItems();setupListeners();findOldScores();renderAll();
 }
 async function switchQuarter(id){
   if(!ready())return;
@@ -1116,7 +835,7 @@ async function exportBackup(silent){
   const v=(await db.ref(RP()).once('value')).val();
   const out={type:'team5-tracker-backup',exported:new Date().toISOString(),by:me,data:v};
   download(new Blob([JSON.stringify(out,null,1)],{type:'application/json'}),`team5-backup-${todayStr()}.json`);
-  if(!silent)toast('Backup downloaded. Keep it somewhere private; it includes grades.','tok');
+  if(!silent)toast('Backup downloaded. Keep it somewhere private.','tok');
 }
 async function restoreBackup(file){
   if(!file||!ready())return;
@@ -1233,361 +952,338 @@ function restoreInputs(s){
   Object.entries(s.v).forEach(([id,v])=>{const el=document.getElementById(id);if(el){el.value=v;el.dataset.dirty='1';}});
   if(s.f){const el=document.getElementById(s.f);if(el){el.focus({preventScroll:true});try{if(s.sel)el.setSelectionRange(s.sel[0],s.sel[1]);}catch(e){}}}
 }
+
+
+
+
+
+
+
+
+
+
+
+
+/* ================= DISPLAY HELPERS ================= */
+const CHEV='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+const CLOSE=id=>`<button class="xb" onclick="closeModal('${id}')" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>`;
+/* Assignment names carry their number, time and notes in the text. Split them for display; the stored name never changes. */
+const DX=new WeakMap();
+function dx(x){
+  let r=DX.get(x);if(r&&r.src===x.n)return r;
+  let n=x.n,num='',at='23:59',note='',m;
+  if(m=n.match(/^(Assignment|Discussion) ([\d.]+): /)){num=`${m[1]} ${m[2]}`;n=n.slice(m[0].length);}
+  if(m=n.match(/, due (\d{1,2}):(\d\d) ([AP])M PT$/)){at=`${pad(+m[1]%12+(m[3]==='P'?12:0))}:${m[2]}`;n=n.slice(0,-m[0].length);}
+  if(m=n.match(/, (before (?:the live|Immersion) [Ss]ession.*|longer than usual)$/)){note=m[1];n=n.slice(0,-m[0].length);}
+  if(m=n.match(/ \((opens .*?|not graded)\)$/)){note=m[1];n=n.slice(0,-m[0].length);}
+  n=n.replace(/ \((Individual|Team)\)$/,'').replace(/ Case Questions$/,' case questions');
+  if(num.startsWith('Disc'))n=n[0].toUpperCase()+n.slice(1);
+  r={src:x.n,n,num,at,note,short:n.replace(/ case questions$/,'')};DX.set(x,r);return r;
+}
+function dueAt(x){return zoned(x.due,dx(x).at,DUE_TZ);}
+function isLate(x){return !myDone(x)&&dueAt(x)<new Date();}
+const zl=()=>TZL[VIEWER_TZ]||'your time';
+function dueT(x){const d=dueAt(x),t=`${fmtIn(d,VIEWER_TZ)} ${zl()}`;if(ymdIn(d,VIEWER_TZ)<=x.due)return t;return +d.toLocaleString('en-US',{hour:'numeric',hourCycle:'h23',timeZone:VIEWER_TZ})<5?`${t} that night`:`${fmt12(dx(x).at)} PT`;}
+const dot=c=>`<i class="cd k-${crs(c).k}"></i>`;
+const hd=(t,r='')=>`<div class="hd"><h2>${t}</h2><span class="sm dim">${r}</span></div>`;
+const you=n=>n===me?'You':esc(first(n));
+const label=id=>{const x=BYID[id];return x?dx(x).short:'an item';};
+
+/* ================= PERSONAL SCORES (this device only) =================
+   Team scores are shared. Personal scores used to be saved in the shared data under the person's name;
+   now they stay in this browser, like private notes. Old ones move only when their owner asks. */
+const scoreKey=(q,n)=>`t5_scores_${q}_${uk(n)}`;
+let oldScores=[];
+function readScores(q,n){try{return JSON.parse(localStorage.getItem(scoreKey(q,n))||'{}');}catch(e){return {};}}
+function writeScores(q,n,v){localStorage.setItem(scoreKey(q,n),JSON.stringify(v));}
+let _sc={k:'',v:{}};
+function myScores(){const k=QCFG&&me?scoreKey(QCFG.id,me):'';if(_sc.k!==k)_sc={k,v:k?readScores(QCFG.id,me):{}};return _sc.v;}
+function gradeFor(x){return isTeam(x)?(fb.grades[x.id]||{}).team:myScores()[x.id];}
+async function findOldScores(){
+  oldScores=[];if(!me||!ROOM||!db)return;
+  const who=me,qs=[...new Set([...Object.keys(BUILTIN),...Object.keys(QLIST)])],out=[];
+  for(const q of qs){try{const v=(await db.ref(`${RP()}/${q}/grades`).once('value')).val()||{};Object.entries(v).forEach(([id,g])=>{if(g&&g[uk(who)])out.push({q,id,g:g[uk(who)]});});}catch(e){}}
+  if(who===me){oldScores=out;renderAll();}
+}
+async function moveScores(){
+  if(!ready()||!oldScores.length)return;
+  const n=oldScores.length,who=me,list=oldScores;
+  if(!confirm(`Move ${n} score${n>1?'s':''} saved by ${first(who)} to this device? They leave the shared data, so they will only show here, not on your other devices.`))return;
+  try{
+    const by={};list.forEach(o=>(by[o.q]=by[o.q]||[]).push(o));
+    for(const q in by){const v=readScores(q,who);by[q].forEach(o=>{if(!v[o.id])v[o.id]={score:o.g.score,max:o.g.max,ts:o.g.ts||0};});writeScores(q,who,v);
+      const back=readScores(q,who);if(!by[q].every(o=>back[o.id]))throw new Error('not saved');}
+  }catch(e){toast('This browser would not save them, so nothing was moved','terr');return;}
+  for(const o of list)await db.ref(`${RP()}/${o.q}/grades/${o.id}/${uk(who)}`).remove();
+  _sc.k='';oldScores=[];toast('Your scores are now on this device only','tok');renderAll();
+}
+
+/* ================= FRAME ================= */
+const TABS=[['week','This week'],['quarter','Quarter'],['team','Team']];
+const ICON={week:'<path d="M4 6h16M4 12h16M4 18h9"/>',quarter:'<path d="M4 5h16v15H4zM4 10h16M8 3v4M16 3v4"/>',team:'<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 5a3.500 3.500 0 010 6.500M18 14.500c2.500.8 3.500 2.800 3.500 5.500"/>',more:'<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="4"/>'};
+/* Only touch the page when something actually changed, so a teammate's heartbeat never disturbs what you are doing. */
+const _html={};
+function put(id,h){
+  if(_html[id]===h)return;_html[id]=h;
+  const el=document.getElementById(id),a=document.activeElement,k=a&&el.contains(a)?a.dataset.f:null,open=[...el.querySelectorAll('details[id][open]')].map(d=>d.id);
+  el.innerHTML=h;
+  open.forEach(i=>{const d=document.getElementById(i);if(d)d.open=true;});
+  if(k)el.querySelector(`[data-f="${CSS.escape(k)}"]`)?.focus({preventScroll:true});
+}
+function renderFrame(){
+  const key=ALL.filter(x=>isKey(x)&&mine(x)&&!myDone(x)),cw=detectWeek();
+  const news=fb.log.filter(e=>e.who!==me&&(e.ts||0)>lastLogSeen).length;
+  const cnt={week:key.filter(x=>x.w<=cw).length||'',quarter:key.length||'',team:news?(news>9?'9+ new':news+' new'):''};
+  const on=tab==='guide'?'':tab;
+  put('nav',TABS.map(([k,l])=>`<button data-f="nav-${k}" onclick="sw('${k}')" ${on===k?'aria-current="page"':''}>${l}<span class="sm">${cnt[k]}</span></button>`).join(''));
+  put('bot',[...TABS,['more','More']].map(([k,l])=>`<button data-f="bot-${k}" onclick="${k==='more'?'openMenu()':`sw('${k}')`}" ${on===k?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>${l}</button>`).join(''));
+  const m=memOf(me),who=m?`<span class="av">${m.init}</span>`:'';
+  put('you1',`${who}<span>${m?esc(first(me)):'Pick your name'}</span>`);put('you2',who||'<span>Name</span>');
+  document.getElementById('you1').setAttribute('aria-label',`${me?first(me):'Pick your name'}, open menu`);document.getElementById('you2').setAttribute('aria-label',`${me?first(me):'Pick your name'}, open menu`);
+  renderPresence();
+}
+function renderPresence(){
+  const S={gate:['','Enter the team code'],loading:['','Connecting'],live:['good','Synced'],offline:['','Offline, will sync later'],locked:['bad','Not saving'],nosdk:['bad','Sync blocked here']}[dbStatus],n=onlineNames().size;
+  put('sync',`<span class="sdot ${S[0]}"></span>${S[1]}${dbStatus==='live'&&n>1?`, ${n} online`:''}`);
+  put('sync2',dbStatus==='live'?'':`<span class="sdot ${S[0]}"></span>${S[1]}`);
+}
 function doRender(){
   const snap=snapInputs();
-  renderStrip();renderBanners();renderFilterbar();renderLegend();
-  const v=document.getElementById('view');
-  if(searchQ)v.innerHTML=rSearch();
-  else v.innerHTML=({upcoming:rUpcoming,week:rWeek,mine:rMine,schedule:rSched,all:rAll,log:rLog,polls:rPolls,guide:rGuide}[tab]||rUpcoming)();
+  renderFrame();put('herobody',rHero());put('notices',rNotices());
+  put('view',({week:rWeek,quarter:rQuarter,team:rTeam,guide:rGuide}[tab]||rWeek)());
+  if(isOpen('item-modal'))BYID[openItem]?put('item-body',rItem(BYID[openItem])):closeModal('item-modal');
+  if(isOpen('menu-modal'))put('menu-body',rMenu());
+  if(isOpen('find-modal'))renderHits();
   restoreInputs(snap);
-  updateBadge();
 }
+const OLDTAB={upcoming:'week',mine:'week',schedule:'quarter',all:'quarter',log:'team',polls:'team'};
 function sw(t,silent){
-  if(searchQ&&!silent){searchQ='';document.getElementById('search-input').value='';document.getElementById('sclear').style.display='none';}
-  tab=t;prefs.tab=t;
-  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
-  if(t==='log'){lastLogSeen=Date.now();savePrefs();}
+  t=OLDTAB[t]||t;if(!['week','quarter','team','guide'].includes(t))t='week';
+  if(t!==tab)qText='';
+  tab=t;prefs.tab=t;if(t==='team')lastLogSeen=Date.now();
+  if(!silent){savePrefs();scrollTo(0,0);}
   renderAll();
 }
-function renderBanners(){
-  const lk=document.getElementById('lock-banner');
-  lk.innerHTML=dbStatus==='locked'?`<div class="banner lock-bar"><div style="font-size:17px;">🔒</div><div class="banner-t"><b style="color:var(--red);">The team database is refusing access, so nothing is loading or saving.</b><div class="banner-meta" style="font-size:13px;color:var(--t2);">This is a Firebase rules problem, not your connection. Tyler needs to update the rules in the Firebase console (Realtime Database, Rules tab). The assignment list below still works; checkmarks will not save until it is fixed.</div></div></div>`
-    :dbStatus==='nosdk'?`<div class="banner lock-bar"><div style="font-size:17px;">⚠️</div><div class="banner-t"><b style="color:var(--red);">This network or browser is blocking the sync service.</b><div class="banner-meta" style="font-size:13px;color:var(--t2);">A work VPN, a strict ad blocker, or an in-app preview can block it. You can still read the assignment list. Open the tracker in a normal browser tab on another network to sync.</div></div></div>`:'';
-  const due=ALL.filter(x=>isKey(x)&&mine(x)&&dayDiff(x.due)===0&&!myDone(x));
-  document.getElementById('due-banner').innerHTML=due.length?`<div class="banner due-bar"><div style="font-size:17px;">🔥</div><div class="banner-t"><b style="color:var(--red);">Due today by 11:59 PM PT${VIEWER_TZ!==DUE_TZ&&TZL[VIEWER_TZ]?` (${fmtIn(zoned(todayStr(),'23:59',DUE_TZ),VIEWER_TZ)} ${TZL[VIEWER_TZ]} for you)`:''}</b><div class="banner-meta" style="font-size:13px;color:var(--t2);">${due.map(x=>`${esc(crs(x.c).s)}: ${esc(x.n)}`).join('<br>')}</div></div></div>`:'';
+
+/* ================= TOP: THE COUNT AND THE QUARTER LINE ================= */
+function rHero(){
+  if(tab!=='week')return `<h1>${{quarter:esc((QCFG||QA).label),team:'The team',guide:'How this works'}[tab]}</h1>`;
+  const cw=detectWeek(),W=WEEKS[curW-1],L=lead(curW),who=L.name===me?'you lead':`${esc(first(L.name))} leads`,now=new Date();
+  const left=ALL.filter(x=>x.w===curW&&isKey(x)&&mine(x)&&!myDone(x)).length,things=left===1?'1 thing':`${left} things`;
+  const nx=curW===cw?ALL.filter(x=>isKey(x)&&mine(x)&&!myDone(x)&&dueAt(x)>now).sort((a,b)=>dueAt(a)-dueAt(b))[0]:null;
+  let top;
+  if(nx){
+    const ms=dueAt(nx)-now,d=dayDiff(nx.due),mins=Math.max(1,Math.ceil(ms/6e4));
+    const [n,u]=d>0?[d,'day']:mins>=60?[Math.floor(mins/60),'hour']:[mins,'minute'],s=dx(nx).short;
+    const early=todayStr()<WEEKS[0].s;
+    top=`<button class="big${s.length>44?' long':''}" data-f="hero" onclick="openIt('${nx.id}')"><em>${n}</em><span><strong>${u}${n===1?'':'s'} until ${esc(s)}.</strong><p>${early?`Week 1 starts ${fmtDay(WEEKS[0].s)}, and ${who}.`:`${left?`You have ${things} due this week`:'You’re done for this week'}, and ${who}.`} <span style="display:inline-block">Due ${fmtDay(nx.due)}, ${dueT(nx)}.</span></p></span></button>`;
+  }else top=`<div class="big"><em>${left}</em><span><strong>${left===1?'thing':'things'} left in week ${curW}.</strong><p>${rangeLbl(curW)}, and ${who}.${curW!==cw?` <button data-f="back" onclick="setWk(${cw})">Back to this week</button>`:''}</p></span></div>`;
+  return top+`<div class="line" role="group" aria-label="Weeks" style="grid-template-columns:repeat(${NW()},minmax(0,1fr))">${WEEKS.map(v=>{
+    const big=ALL.filter(x=>x.w===v.n&&isKey(x)&&mine(x)).map(x=>x.n.match(/\b(midterm|midpoint|final)\b/i)).find(Boolean),m=big?big[1][0].toUpperCase()+big[1].slice(1).toLowerCase():'';
+    return `<button data-f="w${v.n}" class="${v.n<cw?'past':v.n===cw?'now':''}" onclick="setWk(${v.n})" aria-pressed="${curW===v.n}" aria-label="Week ${v.n}, ${rangeLbl(v.n)}, ${esc(first(lead(v.n).name))} leads${m?', '+m:''}">${v.n}${m?`<u>${m}</u>`:''}</button>`;}).join('')}</div>`;
+}
+function setWk(w){curW=w;showDone=false;if(tab!=='week')sw('week');else renderAll();}
+function goWk(w){setWk(w);}
+function chW(d){setWk(Math.max(1,Math.min(NW(),curW+d)));}
+
+/* ================= NOTICES ================= */
+function rNotices(){
+  let h='';
+  if(dbStatus==='locked')h+=`<div class="notice err"><div><b>The team database is refusing access, so nothing is saving.</b><br>Tyler needs to check the rules in the Firebase console. You can still read the list below.</div></div>`;
+  if(dbStatus==='nosdk')h+=`<div class="notice err"><div><b>This network or browser is blocking sync.</b><br>A work VPN or an ad blocker can do this. You can still read the list. Open the tracker on another network to save changes.</div></div>`;
+  if(oldScores.length)h+=`<div class="notice"><div><b>Your personal scores are in the team’s shared data.</b><br>${oldScores.length} saved under your name. Move ${oldScores.length>1?'them':'it'} here to keep ${oldScores.length>1?'them':'it'} private. Use the device where you want to see ${oldScores.length>1?'them':'it'}.</div><button class="btn bacc" data-f="mv" onclick="moveScores()">Move to this device</button></div>`;
   const a=fb.announce;
-  document.getElementById('ann-banner').innerHTML=a&&a.text
-    ?`<div class="banner announce-bar"><div style="font-size:17px;">📌</div><div class="banner-t">${esc(a.text).replace(/\n/g,'<br>')}<div class="banner-meta">${esc(a.by||'')}${a.ts?', '+fmtTs(a.ts):''}</div></div><button class="link-btn" onclick="openAnnouncement()">Edit</button></div>`
-    :`<button class="pin-empty" onclick="openAnnouncement()">📌 Pin a team announcement</button>`;
-}
-function renderFilterbar(){
-  const el=document.getElementById('filterbar');
-  if(['log','polls','guide'].includes(tab)&&!searchQ){el.style.display='none';return;}
-  el.style.display='';
-  const used=[...new Set(ALL.map(x=>x.c))].filter(iTake).sort((a,b)=>Object.keys(COURSES).indexOf(a)-Object.keys(COURSES).indexOf(b));
-  el.innerHTML=`<button class="fchip${prefs.course==='all'?' on':''}" onclick="setCourse('all')">All courses</button>`+
-    used.map(c=>{const k=crs(c);return `<button class="fchip k-${k.k}${prefs.course===c?' on':''}" onclick="setCourse('${esc(c)}')"><span class="fdot"></span>${esc(k.s)}</button>`;}).join('')+
-    `<button class="fchip" onclick="openElectives()">My electives</button><button class="fchip" onclick="openCustom()">+ Add assignment</button><button class="fchip${prefs.legend?' on':''}" onclick="prefs.legend=!prefs.legend;savePrefs();renderAll()" aria-expanded="${!!prefs.legend}">Key</button><span class="fsep"></span>`+
-    `<label class="toggle" title="R"><input type="checkbox" ${prefs.readings?'checked':''} onchange="setReadings(this.checked)"/> Show readings and videos</label>`;
-}
-function renderLegend(){
-  const el=document.getElementById('legend-slot');
-  if(!prefs.legend||['log','polls','guide'].includes(tab)){el.innerHTML='';return;}
-  const I=(sw,t)=>`<div class="it"><span class="sw">${sw}</span><span>${t}</span></div>`;
-  el.innerHTML=`<div class="legend">
-    ${I('<span class="cb k-strat">Strategy</span>','Course, color matches everywhere')}
-    ${I('<input type="checkbox" checked disabled style="accent-color:var(--accent)"/>','Your own checkbox on individual work')}
-    ${I('<span class="tag team">Team 5</span>','Core course, one shared checkbox for all six')}
-    ${I('<span class="tag">Elective team</span>','Your elective group, your own checkbox')}
-    ${I('<span class="tag graded">Graded</span>','Counts toward your progress')}
-    ${I('<span class="ppl">'+mAv('Audrey Lu')+mAv('Andrew')+'<span class="pplc">2/6</span></span>','Teammates who finished it')}
-    ${I('<span style="display:inline-block;width:4px;height:20px;background:var(--red);border-radius:2px;"></span>','Someone is stuck, click ⋯ to help')}
-    ${I('<span class="due today">Due in 3h</span>','Deadlines are 11:59 PM Pacific')}
-    ${I('🎓','Foster Live session, listed with meetings')}
-    ${I('<span class="tag edited">Edited</span>','Date or name changed by a teammate')}
-    ${I('<span class="more on">⋯</span>','Comments, doc link, note, grade, edit')}
-  </div>`;
-}
-function setCourse(c){if(c!=='all'&&!iTake(c))c='all';prefs.course=c;savePrefs();renderAll();}
-function setReadings(v){prefs.readings=v;savePrefs();renderAll();}
-
-/* ================= ASSIGNMENT ROW ================= */
-function dueChip(x,done){
-  if(done)return `<span class="due ok">${fmtDay(x.due,{month:'short',day:'numeric'})}</span>`;
-  const d=dayDiff(x.due);
-  if(d<0)return `<span class="due over">${-d}d overdue</span>`;
-  if(d===0){const ms=zoned(x.due,'23:59',DUE_TZ)-new Date();if(ms<0)return `<span class="due over">Past due</span>`;const h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4);return `<span class="due today">Due in ${h?h+'h ':''}${m}m</span>`;}
-  if(d===1)return `<span class="due soon">Due tomorrow</span>`;
-  if(d<=7)return `<span class="due soon">Due ${fmtDay(x.due,{weekday:'short'})}, ${d}d</span>`;
-  return `<span class="due later">Due ${fmtDay(x.due,{month:'short',day:'numeric'})}</span>`;
-}
-function gradeFor(x){const g=fb.grades[x.id]||{};return isTeam(x)?g.team:g[uk(me)];}
-function ratingInfo(x){const r=fb.ratings[x.id]||{};const v=Object.values(r).map(Number).filter(Boolean);return {mine:+(r[uk(me)]||0),avg:v.length?v.reduce((a,b)=>a+b,0)/v.length:0,n:v.length};}
-function aRow(x,opt={}){
-  const id=x.id,team=isTeam(x),s=fb.state[id]||{},done=myDone(x),ex=!!open[id],sb=subOpen[id];
-  const thread=Object.entries(fb.comments[id]||{}).sort((a,b)=>(a[1].ts||0)-(b[1].ts||0));
-  const link=fb.links[id],blk=fb.blocked[id],grade=gradeFor(x),rt=ratingInfo(x),pn=privNotes[id]||'';
-  const reading=!isKey(x);
-  const isNew=team&&s.done&&s.doneBy!==me&&(s.doneTs||0)>lastLogSeen;
-  const chips=[];
-  if(!opt.noCourse)chips.push(cBadge(x.c));
-  if(team)chips.push('<span class="tag team">Team 5</span>');
-  else if(isElecTeam(x))chips.push('<span class="tag" title="Group work with your elective team, not Team 5. Each person checks their own.">Elective team</span>');
-  else if(x.t==='pair')chips.push('<span class="tag">With a classmate</span>');
-  if(x.g==='Y'&&!team&&!isElecTeam(x))chips.push('<span class="tag graded">Graded</span>');
-  if(x.g==='O')chips.push('<span class="tag">Optional</span>');
-  if(x.edited)chips.push(`<span class="tag edited" title="Changed by ${esc(x.edited.by||'')}${x.edited.due&&x.orig.due!==x.edited.due?`. Originally due ${fmtDay(x.orig.due)}`:''}">Edited</span>`);
-  chips.push(dueChip(x,done));
-  if(opt.showWk)chips.push(`<span class="meta-mini">Week ${x.w}</span>`);
-  if(team&&s.done)chips.push(`<span class="doneby">${mAv(s.doneBy)} ${esc(first(s.doneBy))}, ${fmtTs(s.doneTs)}</span>`);
-  if(!team){const ppl=MEM.filter(m=>fb.personal[id]?.[uk(m.name)]);const ros=isCore(x.c)?MEM.length:roster(x.c).length;
-    if(ppl.length)chips.push(`<span class="ppl" title="Done: ${esc(ppl.map(m=>m.name).join(', '))}">${ppl.map(m=>mAv(m.name)).join('')}<span class="pplc">${ros>=ppl.length&&ros?`${ppl.length}/${ros}`:ppl.length+' done'}</span></span>`);}
-  if(team&&!s.done){const st=s.status||'todo';chips.push(`<button class="spill sp-${st}" onclick="cycleStatus('${id}')" title="Click to change">${{todo:'Not started',working:'In progress',review:'Needs review'}[st]}</button>`);}
-  if(team&&s.owner)chips.push(`<span class="otag">${mAv(s.owner)}${esc(first(s.owner))} owns</span>`);
-  if(link)chips.push(`<a class="link-chip" href="${esc(link.url)}" target="_blank" rel="noopener">🔗 ${esc(link.label||'Doc')}</a>`);
-  if(blk)chips.push(`<span class="blocked-pill">🚨 ${esc(first(blk.by))} stuck, ${fmtAge(blk.ts)}</span>`);
-  if(grade)chips.push(`<span class="grade-chip">${grade.score}/${grade.max} (${Math.round(grade.score/grade.max*100)}%)</span>`);
-  if(rt.n)chips.push(`<span class="meta-mini" title="Difficulty from ${rt.n} rating${rt.n>1?'s':''}">${'★'.repeat(Math.round(rt.avg))} ${['','easy','medium','hard'][Math.round(rt.avg)]}</span>`);
-  if(thread.length&&!ex)chips.push(`<span class="meta-mini">💬 ${thread.length}</span>`);
-
-  let exp='';
-  if(ex){
-    const b=[];
-    if(team)b.push(`<button class="nbtn${sb==='owner'?' on':''}" onclick="sub('${id}','owner')">👤 ${s.owner?'Change owner':'Set owner'}</button>`);
-    b.push(`<button class="nbtn${sb==='link'?' on':''}" onclick="sub('${id}','link')">🔗 ${link?'Edit link':'Add doc link'}</button>`);
-    b.push(`<button class="nbtn${sb==='note'?' on':''}" onclick="sub('${id}','note')">📓 ${pn?'Edit private note':'Private note'}</button>`);
-    if(!done||blk)b.push(`<button class="nbtn${blk?' good':''}" onclick="toggleBlocked('${id}')">${blk?(blk.by===me?'✓ I got unstuck':'✓ Mark resolved'):'🚨 I’m stuck'}</button>`);
-    if(done&&x.g==='Y')b.push(`<button class="nbtn${sb==='grade'?' on':''}" onclick="sub('${id}','grade')">📊 ${grade?'Edit grade':'Log grade'}</button>`);
-    if(done)b.push(`<span class="meta-mini" style="margin-left:4px;">Difficulty</span><span class="stars">${[1,2,3].map(n=>`<button class="star${rt.mine>=n?' on':''}" onclick="setRating('${id}',${n})" title="${['','Easy','Medium','Hard'][n]}">★</button>`).join('')}</span>`);
-    b.push(`<button class="nbtn${sb==='edit'?' on':''}" onclick="sub('${id}','edit')">✏️ Edit date or name</button>`);
-    if(x.custom)b.push(`<button class="nbtn danger" onclick="delCustom('${x.cid}')">Delete</button>`);
-    let panel='';
-    if(sb==='owner')panel=`<div class="panel">${MEM.map(m=>`<button class="op" onclick="setOwner('${id}','${esc(m.name)}')">${av(m,20)}${esc(first(m.name))}</button>`).join('')}${s.owner?`<button class="op" style="padding-left:10px;color:var(--red);" onclick="setOwner('${id}','')">Clear</button>`:''}</div>`;
-    if(sb==='link')panel=`<div class="panel"><input class="inp grow keep" id="li_${id}" placeholder="https://docs.google.com/..." value="${esc(link?.url||'')}"/><input class="inp keep" id="ll_${id}" placeholder="Label" style="width:130px;" value="${esc(link?.label||'')}"/><button class="pbtn-sm" onclick="saveLink('${id}')">Save link</button>${link?`<button class="nbtn danger" onclick="delLink('${id}')">Remove</button>`:''}</div>`;
-    if(sb==='grade')panel=`<div class="panel"><span class="meta-mini">${team?'Team score':'Your score (only you see it)'}</span><input class="inp num keep" id="gs_${id}" type="number" min="0" step="any" value="${grade?grade.score:''}"/><span>/</span><input class="inp num keep" id="gm_${id}" type="number" min="1" step="any" value="${grade?grade.max:100}"/><button class="pbtn-sm" onclick="saveGrade('${id}')">Save grade</button>${grade?`<button class="nbtn danger" onclick="delGrade('${id}')">Remove</button>`:''}</div>`;
-    if(sb==='edit')panel=`<div class="panel"><input class="inp grow keep" id="en_${id}" value="${esc(x.n)}"/><input type="date" class="inp keep" id="ed_${id}" value="${x.due}"/><button class="pbtn-sm" onclick="saveEdit('${id}')">Save for team</button>${x.edited?`<button class="nbtn" onclick="clearEdit('${id}')">Undo edits</button>`:''}${x.custom?'':`<button class="nbtn danger" onclick="hideItem('${id}')">Remove from tracker</button>`}</div><div class="hint">Use this when a professor moves a date. Everyone sees the change.</div>`;
-    if(sb==='note')panel=`<div class="panel" style="display:block;"><textarea class="inp keep" id="pn_${id}" placeholder="Only you can see this. It is saved in this browser.">${esc(pn)}</textarea><div class="panel"><button class="pbtn-sm" onclick="savePrivNote('${id}')">Save note</button>${pn?`<button class="nbtn danger" onclick="delPrivNote('${id}')">Delete note</button>`:''}</div></div>`;
-    exp=`<div class="expand"><div class="actbar">${b.join('')}</div>${panel}
-      <div class="cthread">${thread.map(([cid,c])=>`<div class="citem"><div class="ctext">${esc(c.text)}</div><div class="cmeta">${mAv(c.by)} ${esc(c.by||'')}, ${fmtTs(c.ts)}${c.by===me?`<button class="cdel" onclick="delComment('${id}','${cid}')">Delete</button>`:''}</div></div>`).join('')}
-        <div class="panel"><input class="inp grow keep" id="ci_${id}" placeholder="Comment for the team (Enter to post)" onkeydown="if(event.key==='Enter')submitComment('${id}')"/><button class="pbtn-sm" onclick="submitComment('${id}')">Post</button></div>
-      </div></div>`;
-  }
-  return `<div class="arow${done?' done':''}${reading?' reading':''}${blk&&!done?' blocked':''}" id="row_${id}">
-    <div class="atop">
-      <input type="checkbox" ${done?'checked':''} onchange="tog('${id}')" aria-label="${team?'Mark team deliverable done':'Mark done for me'}" title="${team?'Shared checkbox for the team':'Your own checkbox'}"/>
-      <div class="abody"><div class="aname">${esc(x.n)}${isNew?'<span class="new-pill">NEW</span>':''}</div><div class="ameta">${chips.join('')}</div></div>
-      <button class="more${ex?' on':''}" onclick="toggleOpen('${id}')" aria-label="More options" title="Comments, links, notes">⋯</button>
-    </div>
-    ${pn&&sb!=='note'?`<div class="privnote"><b>My note:</b> ${esc(pn)}</div>`:''}
-    ${exp}
-  </div>`;
-}
-function listCard(items,opt){return items.length?`<div class="card">${items.map(x=>aRow(x,opt)).join('')}</div>`:'';}
-
-/* ================= VIEWS ================= */
-function statsCards(cards){return `<div class="sgrid">${cards.map(c=>`<div class="scard"><div class="slbl">${c[0]}</div><div class="sval"${c[2]?` style="color:${c[2]}"`:''}>${c[1]}</div></div>`).join('')}</div>`;}
-function progBar(done,tot,label){const p=tot?Math.round(done/tot*100):0;return `<div class="prow"><div class="pmeta"><span>${label}</span><span>${done} of ${tot}, ${p}%</span></div><div class="prog"><div class="pf${p===100?' full':''}" style="width:${p}%"></div></div></div>`;}
-
-function rUpcoming(){
-  const items=ALL.filter(vis);
-  const pend=items.filter(x=>!myDone(x));
-  const g={over:[],today:[],week:[],next:[],later:[]};
-  pend.forEach(x=>{const d=dayDiff(x.due);(d<0?g.over:d===0?g.today:d<=7?g.week:d<=14?g.next:g.later).push(x);});
-  const key=ALL.filter(x=>isKey(x)&&courseOk(x)),kd=key.filter(myDone).length;
-  const teamOpen=ALL.filter(x=>isTeam(x)&&courseOk(x)&&!fb.state[x.id]?.done&&dayDiff(x.due)<=7).length;
-  let h=statsCards([
-    ['My graded work done',`${kd}<small> / ${key.length}</small>`],
-    ['Overdue',g.over.length,g.over.length?'var(--red)':'var(--green)'],
-    ['Team items due in 7 days',teamOpen,teamOpen?'var(--amber)':''],
-  ])+progBar(kd,key.length,'Quarter progress on graded and team work');
-  const grp=(arr,cls,label,extra='')=>arr.length?`<div class="ugroup ${cls}"><div class="ug-label"><span>${label} (${arr.length})</span>${extra}</div>${listCard(arr)}</div>`:'';
-  const t0=todayStr();
-  h+=grp(g.over,'ug-over','Overdue','<span class="note">Late work, oldest first</span>');
-  h+=grp(g.today,'ug-today','Due today','<span class="note">By 11:59 PM Pacific</span>');
-  h+=grp(g.week,'ug-week','Next 7 days',`<span class="note">${fmtDay(addDays(t0,1),{month:'short',day:'numeric'})} to ${fmtDay(addDays(t0,7),{month:'short',day:'numeric'})}</span>`);
-  h+=grp(g.next,'ug-next','The week after',`<span class="note">${fmtDay(addDays(t0,8),{month:'short',day:'numeric'})} to ${fmtDay(addDays(t0,14),{month:'short',day:'numeric'})}</span>`);
-  if(g.later.length)h+=showLater?grp(g.later,'ug-later','Later this quarter',`<button class="link-btn" onclick="showLater=false;renderAll()">Hide</button>`)
-    :`<div class="ugroup ug-later"><button class="nbtn" onclick="showLater=true;renderAll()">Show ${g.later.length} more later this quarter</button></div>`;
-  if(!pend.length)h+=`<div class="empty">Nothing left with these filters. ${prefs.readings?'':'Turn on readings and videos to see course prep.'}</div>`;
-  const dn=items.filter(myDone).reverse();
-  if(dn.length)h+=showDone?grp(dn.slice(0,60),'ug-done','Completed',`<button class="link-btn" onclick="showDone=false;renderAll()">Hide</button>`)
-    :`<div style="margin-top:16px;"><button class="nbtn" onclick="showDone=true;renderAll()">Show ${dn.length} completed</button></div>`;
+  if(a&&a.text&&tab==='week')h+=`<div class="notice"><div>${esc(a.text).replace(/\n/g,'<br>')}<div class="sm dim">Pinned by ${esc(first(a.by||''))}${a.ts?', '+fmtTs(a.ts):''}</div></div><button class="link-btn" data-f="ann" onclick="openAnnouncement()">Edit</button></div>`;
+  if(me&&dbStatus==='live'&&loaded.state&&ELECTIVES.length&&!enrollOf(me)&&tab!=='guide')h+=`<div class="notice"><div><b>Which electives are you taking?</b><br>Until you choose, your list shows everyone’s.</div><button class="btn bacc" data-f="el" onclick="openElectives()">Choose electives</button></div>`;
   return h;
 }
 
+/* ================= ROWS ================= */
+function aRow(x,o={}){
+  const id=x.id,D=dx(x),team=isTeam(x),s=fb.state[id]||{},done=myDone(x),half=team&&!done&&(s.status==='working'||s.status==='review');
+  const n=Object.keys(fb.comments[id]||{}).length,blk=fb.blocked[id],m=[];
+  m.push(`${dot(x.c)}${esc(crs(x.c).s)}${team?', one checkbox for the team':isElecTeam(x)?', group project':x.t==='pair'?', with a classmate':''}`);
+  if(o.date)m.push(isLate(x)?`<span class="bad">Late, was due ${fmtDay(x.due)}</span>`:`${fmtDay(x.due)}${D.at!=='23:59'?', '+dueT(x):''}`);
+  if(team&&half&&s.status==='review')m.push('Needs review');
+  if(team&&s.owner)m.push(s.owner===me?'You have it':`${esc(first(s.owner))} has it`);
+  if(team&&done&&s.doneBy)m.push(`Done by ${you(s.doneBy)}`);
+  if(x.g==='O')m.push('Optional');if(x.edited)m.push('Edited');
+  if(n)m.push(`${n} comment${n>1?'s':''}`);
+  if(blk&&!done)m.push(`<span class="bad">${you(blk.by)} stuck</span>`);
+  if(team&&done&&s.doneBy!==me&&(s.doneTs||0)>lastLogSeen)m.push('<span class="new">New</span>');
+  return `<li class="row${done?' done':''}"><button class="ck${half?' half':''}" data-f="ck-${id}" role="checkbox" aria-checked="${done}" aria-label="Done: ${esc(D.n)}" onclick="tog('${id}')"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="10.500"/><path d="M8 13.500l3.500 3.500 7-7.500"/></svg></button><button class="it" data-f="it-${id}" onclick="openIt('${id}')"><b>${esc(D.n)}</b><span class="meta">${m.map(t=>`<span>${t}</span>`).join('')}</span></button></li>`;
+}
+function dayList(L){
+  let h='',p=null;
+  L.forEach(x=>{const k=x.due+dx(x).at;if(k!==p){if(p)h+='</ul>';p=k;const d=dayDiff(x.due),late=isLate(x);
+    h+=`<div class="day${late?' late':''}">${late?'Late, was due ':''}${d===0?'Today':d===1?'Tomorrow':d===-1&&late?'yesterday':fmtDay(x.due,{weekday:'long',month:'long',day:'numeric'})}, ${dueT(x)}</div><ul>`;}
+    h+=aRow(x);});
+  return h+(p?'</ul>':'');
+}
+const byDue=(a,b)=>dueAt(a)-dueAt(b);
+
+/* ================= SESSIONS AND MEETINGS ================= */
+function whenPill(a,b){const n=new Date();if(a<=n&&b>n)return '<span class="pill">Now</span>';const d=dayNum(ymdIn(a,VIEWER_TZ))-dayNum(ymdIn(n,VIEWER_TZ));return b<n?'':d===0?'<span class="pill">Today</span>':d===1?'<span class="pill">Tomorrow</span>':'';}
+function evTime(d){return `<time>${d.toLocaleDateString('en-US',{weekday:'short',timeZone:VIEWER_TZ})}<small>${d.toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:VIEWER_TZ})}</small></time>`;}
+function meetRow(m){
+  const link=fb.settings.meetLink,past=m.end<new Date(),clash=meetConflicts(m);
+  const other=teamZones().filter(z=>z!==VIEWER_TZ).map(z=>`${fmtIn(m.start,z)} ${TZL[z]||z}`).join(', ');
+  return `<div class="ev${past?' off':''}${m.cancelled?' off x':''}">${evTime(m.start)}<div><button class="t" data-f="m-${m.w}${m.key}" onclick="openMeet(${m.w},'${esc(m.key)}')" aria-label="Edit ${esc(m.label)}"><b>${esc(m.label)}</b></button>${m.cancelled?'':whenPill(m.start,m.end)}
+    <div class="sm dim">${m.cancelled?'Cancelled this week':`${fmtIn(m.start,VIEWER_TZ)} to ${fmtIn(m.end,VIEWER_TZ)} ${zl()}${other?`. ${other}`:''}`}</div>${clash.length&&!past?`<div class="sm bad">Overlaps ${esc(clash.join(', '))}</div>`:''}</div>
+    ${link&&!m.cancelled&&!past?`<a class="btn" href="${esc(link)}" target="_blank" rel="noopener">Join</a>`:'<span></span>'}</div>`;
+}
+function sesRow(x){
+  const past=x.end<new Date(),live=x.t==='live',att=!!fb.personal[x.id]?.[uk(me)];
+  return `<div class="ev${past?' off':''}">${evTime(x.start)}<div><b>${esc(crs(x.c).s)} ${{live:'live class',rev:'review session',oh:'office hours'}[x.t]}</b>${whenPill(x.start,x.end)}<div class="sm dim">${fmtIn(x.start,VIEWER_TZ)} to ${fmtIn(x.end,VIEWER_TZ)} ${zl()}${live?'':'. Optional'}${INST[x.c]?`. ${esc(INST[x.c])}`:''}</div></div>
+    ${live&&x.start<new Date()?`<button class="btn" data-f="at-${x.id}" aria-pressed="${att}" onclick="togAttend('${x.id}')">${att?'Attended':'Attended?'}</button>`:'<span></span>'}</div>`;
+}
+function weekEvents(w){
+  const L=[...meetingsFor(w).map(m=>[m.start,meetRow(m)]),...sessionsAll().filter(x=>x.w===w&&iTake(x.c)).map(x=>[x.start,sesRow(x)]),
+    ...closuresFor(w).map(c=>{const d=zoned(c.d,'00:00',DUE_TZ);return [d,`<div class="ev off"><time>${fmtDay(c.d,{weekday:'short'})}<small>${fmtDay(c.d,{month:'short',day:'numeric'})}</small></time><div><b>${esc(c.n)}</b><div class="sm dim">Campus closed</div></div><span></span></div>`];})];
+  return L.sort((a,b)=>a[0]-b[0]).map(e=>e[1]).join('');
+}
+const avs=x=>{const d=MEM.filter(m=>doneBy(x,m.name));return `<div class="avs" role="img" aria-label="Done: ${esc(d.map(m=>first(m.name)).join(', ')||'nobody yet')}">${(isCore(x.c)?MEM:roster(x.c)).map(m=>`<span class="av${d.includes(m)?' on':''}">${m.init}</span>`).join('')}</div>`;};
+
+/* ================= THIS WEEK ================= */
 function rWeek(){
-  const w=curW,m=lead(w),nextL=w<NW()?lead(w+1):null,isLeader=me===m.name;
-  const items=ALL.filter(x=>x.w===w&&vis(x));
-  const key=ALL.filter(x=>x.w===w&&isKey(x)&&courseOk(x)),kd=key.filter(myDone).length;
-  const tItems=key.filter(isTeam),tDone=tItems.filter(x=>fb.state[x.id]?.done).length;
-  const ln=fb.leadernotes['w'+w];
-  const order=Object.keys(COURSES);
-  const by={};items.forEach(x=>(by[x.c]=by[x.c]||[]).push(x));
-  const onl=onlineNames();
-  const wkKey=ALL.filter(x=>x.w===w&&isKey(x)&&isCore(x.c));
-  const grid=MEM.map(mm=>{
-    const n=wkKey.filter(x=>isTeam(x)?(fb.state[x.id]?.done&&fb.state[x.id]?.doneBy===mm.name):doneBy(x,mm.name)).length;
-    const own=wkKey.filter(x=>fb.state[x.id]?.owner===mm.name&&!fb.state[x.id]?.done).length;
-    const stuck=ALL.some(x=>x.w===w&&fb.blocked[x.id]?.by===mm.name);
-    const bits=[];if(n)bits.push(`${n} done`);if(own)bits.push(`owns ${own}`);if(stuck)bits.push('stuck');
-    return `<div class="tg-cell${stuck?' blocked':''}">${av(mm,30)}${onl.has(mm.name)?'<span class="odot" title="Online"></span>':''}<div style="min-width:0;"><div class="tg-name">${esc(first(mm.name))}${mm.name===m.name?' <span class="badge">Lead</span>':''} <span class="meta-mini" title="Local time for ${esc(first(mm.name))}">${fmtIn(new Date(),mm.tz)} ${TZL[mm.tz]}</span></div><div class="tg-stat">${bits.join(', ')||'nothing checked yet'}</div></div></div>`;
-  }).join('');
-  const meets=meetingsFor(w);
-  return `<div class="wnav-row">
-    <button class="nb" onclick="chW(-1)" ${w<=1?'disabled':''} aria-label="Previous week">←</button>
-    <div class="wtitle">Week ${w}<span class="wrange">${rangeLbl(w)}</span></div>
-    <button class="nb" onclick="chW(1)" ${w>=NW()?'disabled':''} aria-label="Next week">→</button>
-  </div>
-  <div class="wk-grid">
-    <div class="wk-side">
-      <div class="sec"><div class="card">
-        <div class="lcard">${av(m,44)}<div style="flex:1;"><div class="lname">${esc(m.name)}${isLeader?' <span class="badge">That’s you</span>':''}</div><div class="lsub">Leads week ${w}${isSwapped(w)?` <span class="meta-mini">(swapped; rotation had ${esc(first(rotLead(w).name))})</span>`:''}${nextL?`. ${esc(first(nextL.name))} is next.`:''} <button class="link-btn" onclick="openLead(${w})">Change</button></div></div></div>
-        <div class="ln-box">
-          <div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:12px;color:var(--t3);">Leader notes</span>${isLeader?`<button class="link-btn" onclick="openLeaderNotes()">${ln?.text?'Edit':'Write notes'}</button>`:''}</div>
-          ${ln?.text?`<div class="ln-content" style="margin-top:4px;">${esc(ln.text)}</div><div class="ln-meta">${esc(ln.by||'')}, ${fmtTs(ln.ts)}</div>`:`<div class="ln-meta">${isLeader?'Add an agenda or who is taking what.':'No notes yet.'}</div>`}
-        </div>
-      </div></div>
-      <div class="sec"><div class="sechd"><span>Meetings</span><div class="acts"><button class="nbtn" onclick="openMeet(${w})">+ Add</button></div></div>
-        <div class="card">${meets.map(meetRow).join('')}${(()=>{const ss=sessionsFor(w),req=ss.filter(x=>x.t==='live'),opt=ss.filter(x=>x.t!=='live'),cl=closuresFor(w);
-          return (req.length?`<div class="sub-hd">Foster Live (Team 5 is in section A)</div>`+req.map(sesRow).join(''):'')
-            +(opt.length?`<div class="sub-hd">Review sessions and office hours</div>`+opt.map(sesRow).join(''):'')
-            +(cl.length?cl.map(closureRow).join(''):'');})()}</div>
-        ${fb.settings.meetLink?'':`<div class="hint">Add the Teams link in Settings to get Join buttons.</div>`}
-      </div>
-      <div class="sec"><div class="sechd"><span>Team this week <span class="note">core courses</span></span></div><div class="team-grid">${grid}</div></div>
-    </div>
-    <div class="wk-main">
-      <div class="sec">${statsCards([
-        ['My graded work',`${kd}<small> / ${key.length}</small>`],
-        ['Team deliverables',`${tDone}<small> / ${tItems.length}</small>`],
-        ['Still open for me',key.length-kd,key.length-kd?'':'var(--green)'],
-      ])}${progBar(kd,key.length,'My progress this week')}</div>
-      <div class="sec"><div class="sechd"><span>Assignments${prefs.readings?'':' (graded and team)'}</span><div class="acts">
-        ${items.some(x=>!myDone(x))?`<button class="nbtn good" onclick="markWeek(${w})">✓ Mark all shown done</button>`:''}
-        <button class="nbtn" onclick="copyDigest(${w})">📋 Copy Teams update</button></div></div>
-        ${items.length?order.filter(c=>by[c]).map(c=>`<div class="card course-sec k-${crs(c).k}" style="margin-bottom:10px;"><div style="padding:9px 14px 0;font-size:13px;font-weight:600;color:var(--cc);">${esc(c)} ${esc(crs(c).full)}</div>${by[c].map(x=>aRow(x,{noCourse:true})).join('')}</div>`).join('')
-          :`<div class="card empty">Nothing due this week with these filters.</div>`}
-      </div>
-    </div>
-  </div>`;
-}
-
-function rMine(){
-  if(!me)return `<div class="empty">Pick your name to see your tasks.</div>`;
-  const F=[['todo','To do'],['owner','I own'],['working','In progress'],['stuck','Stuck'],['done','Done'],['touched','I’ve touched']];
-  const f=prefs.mine||'todo';
-  const test={
-    todo:x=>vis(x)&&!myDone(x),
-    owner:x=>courseOk(x)&&fb.state[x.id]?.owner===me,
-    working:x=>courseOk(x)&&isTeam(x)&&!fb.state[x.id]?.done&&fb.state[x.id]?.status==='working',
-    stuck:x=>courseOk(x)&&!!fb.blocked[x.id],
-    done:x=>vis(x)&&myDone(x),
-    touched:x=>courseOk(x)&&(fb.state[x.id]?.owner===me||fb.state[x.id]?.statusBy===me||fb.links[x.id]?.by===me||Object.values(fb.comments[x.id]||{}).some(c=>c.by===me)),
-  }[f];
-  const list=ALL.filter(test);
-  let h=`<div class="filterbar" style="margin-top:14px;">${F.map(([k,l])=>`<button class="fchip${f===k?' on':''}" onclick="prefs.mine='${k}';savePrefs();renderAll()">${l}</button>`).join('')}</div>`;
-  if(!list.length)return h+`<div class="empty">${{todo:'You’re caught up.',owner:'You don’t own any team items. Open a team item with ⋯ and set yourself as owner.',working:'No team items are marked in progress.',stuck:'Nobody is stuck right now.',done:'Nothing checked off yet.',touched:'No comments, links, or ownership from you yet.'}[f]}</div>`;
-  const by={};list.forEach(x=>(by[x.w]=by[x.w]||[]).push(x));
-  Object.keys(by).sort((a,b)=>a-b).forEach(w=>{h+=`<div class="sec"><div class="sechd"><span>Week ${w}, ${rangeLbl(+w)}</span><span class="meta-mini">Led by ${esc(lead(+w).name)}</span></div>${listCard(by[w])}</div>`;});
-  return h;
-}
-
-function rSched(){
-  const rows=WEEKS.map(W=>{
-    const w=W.n,m=lead(w),key=ALL.filter(x=>x.w===w&&isKey(x)&&courseOk(x)),kd=key.filter(myDone).length,p=key.length?Math.round(kd/key.length*100):0;
-    const team=key.filter(isTeam).length;
-    return `<div class="srow${w===detectWeek()?' cur':''}" onclick="goWk(${w})">
-      <div class="wn">W${pad(w)}</div>${av(m,30)}
-      <div class="sbody"><div class="sldr">${esc(m.name)}${w===detectWeek()?' <span class="badge">This week</span>':''}</div>
-        <div class="srng">${rangeLbl(w)}. ${key.length} graded items${team?`, ${team} team`:''}.</div>
-        <div class="schips">${meetingsFor(w).map(mt=>`<span class="chip${mt.cancelled?' x':''}">${esc(mt.label.split(' ')[0])} ${fmtDay(mt.date,{weekday:'short',month:'short',day:'numeric'})}, ${fmt12(mt.time)}</span>`).join('')}${sessionsAll().filter(x=>x.w===w&&x.t==='live'&&courseOk({c:x.c})).map(x=>`<span class="chip live k-${crs(x.c).k}">🎓 ${esc(crs(x.c).s)} Live ${fmtDay(x.d,{weekday:'short',month:'short',day:'numeric'})}, ${fmt12(x.a)}</span>`).join('')}${closuresFor(w).map(c=>`<span class="chip x" title="${esc(c.n)}">🏛️ Closed ${fmtDay(c.d,{weekday:'short',month:'short',day:'numeric'})}</span>`).join('')}</div>
-        <div class="prog-sm"><div class="pf${p===100?' full':''}" style="width:${p}%;height:100%;"></div></div>
-      </div></div>`;
-  }).join('');
-  return `<div class="sec"><div class="sechd"><span>${esc(QCFG?QCFG.label:QA.label)}, ${NW()} weeks. Meeting times in ${TZL[teamTz()]}; This Week shows every time zone.</span><div class="acts"><button class="nbtn" onclick="exportICS()">📅 Add to my calendar (.ics)</button></div></div><div class="card">${rows}</div></div>`;
-}
-
-function rAll(){
-  const key=ALL.filter(x=>isKey(x)&&courseOk(x)),kd=key.filter(myDone).length;
-  let e=0,t=0,n=0;key.forEach(x=>{const g=gradeFor(x);if(g&&g.max){e+=+g.score;t+=+g.max;n++;}});
-  const avg=n?Math.round(e/t*100):null;
-  const cw=detectWeek();
-  let h=statsCards([
-    ['Graded and team items',key.length],
-    ['Done by me',kd,'var(--green)'],
-    ['My average score',avg===null?'<small>log grades to see</small>':avg+'%',avg===null?'':avg>=90?'var(--green)':avg>=80?'var(--accent)':'var(--amber)'],
-  ])+progBar(kd,key.length,'Quarter progress');
-  WEEKS.forEach(W=>{
-    const w=W.n,items=ALL.filter(x=>x.w===w&&vis(x));if(!items.length)return;
-    const k=items.filter(isKey),d=k.filter(myDone).length;
-    const isOpen=wkOpen[w]??(w===cw);
-    h+=`<div class="sec"><div class="card"><button class="wkhead" onclick="wkOpen[${w}]=!${isOpen};renderAll()" aria-expanded="${isOpen}">
-      <span>${isOpen?'▾':'▸'}</span><span class="wt">Week ${w} <span class="meta-mini">${rangeLbl(w)}, led by ${esc(first(lead(w).name))}</span></span><span class="wc" style="${k.length&&d===k.length?'color:var(--green)':''}">${d}/${k.length} graded done</span></button>
-      ${isOpen?`<div style="border-top:1px solid var(--b1);">${items.map(x=>aRow(x)).join('')}</div>`:''}</div></div>`;
-  });
-  if(HIDDEN.length)h+=`<div class="sec"><div class="sechd"><span>Removed from the tracker <span class="note">(${HIDDEN.length})</span></span></div><div class="card">${HIDDEN.map(x=>`<div class="mrow"><div class="minfo"><div class="mname">${esc(x.n)}</div><div class="mtime">${esc(crs(x.c).s)}, due ${fmtDay(x.due)}. Removed by ${esc(x.edited.by||'')}.</div></div><button class="nbtn" onclick="unhideItem('${x.id}')">Restore</button></div>`).join('')}</div></div>`;
-  return h;
-}
-
-function rSearch(){
-  const q=searchQ.toLowerCase();
-  const res=ALL.filter(x=>courseOk(x)&&(x.n.toLowerCase().includes(q)||x.c.toLowerCase().includes(q)||crs(x.c).s.toLowerCase().includes(q)));
-  return res.length?`<div class="meta-mini" style="padding:14px 0 8px;">${res.length} result${res.length>1?'s':''} for “${esc(searchQ)}”, including readings</div>${listCard(res,{showWk:true})}`:`<div class="empty">No assignments match “${esc(searchQ)}”.</div>`;
-}
-
-function rLog(){
-  if(!fb.log.length)return `<div class="empty">No activity yet this quarter.</div>`;
-  return `<div class="sec"><div class="card">${fb.log.map(e=>{const m=memOf(e.who);return `<div class="actrow">${m?av(m,24):''}<div class="act-txt"><strong>${esc(first(e.who))}</strong> ${esc(e.action)}${e.label?` <em>${esc(e.label)}</em>`:''}</div><div class="act-time">${fmtTs(e.ts)}</div></div>`;}).join('')}</div></div>`;
-}
-
-function rPolls(){
-  const polls=Object.entries(fb.polls||{}).sort((a,b)=>(b[1].ts||0)-(a[1].ts||0));
-  let h=`<div class="sechd" style="margin-top:16px;"><span>${polls.length} poll${polls.length!==1?'s':''}</span><button class="btn bacc" onclick="openPollModal()">+ New poll</button></div>`;
-  if(!polls.length)return h+`<div class="empty">Ask the team something instead of scrolling a Teams thread.</div>`;
-  polls.forEach(([pid,p])=>{
-    const votes=p.votes||{},tot=Object.keys(votes).length,mine=votes[uk(me)];
-    h+=`<div class="poll-card"><div style="display:flex;justify-content:space-between;gap:10px;"><div class="poll-q">${esc(p.q)}</div>${p.by===me?`<button class="nbtn danger" onclick="deletePoll('${pid}')">Delete</button>`:''}</div>
-      ${(p.opts||[]).map((o,i)=>{const c=Object.values(votes).filter(v=>v===i).length,pc=tot?Math.round(c/tot*100):0;
-        const who=Object.entries(votes).filter(([,v])=>v===i).map(([k])=>first(k.replace(/_/g,' '))).join(', ');
-        return `<div class="poll-opt"><button class="poll-btn${mine===i?' voted':''}" onclick="votePoll('${pid}',${i})">${esc(o)}</button><div class="poll-bar-wrap"><div class="poll-bar" style="width:${pc}%"></div></div><span class="meta-mini" style="text-align:right;">${pc}%</span><span class="meta-mini">${c}</span>${who?`<div class="poll-voters">${esc(who)}</div>`:''}</div>`;}).join('')}
-      <div class="poll-meta">Asked by ${esc(p.by||'')}, ${fmtTs(p.ts)}. ${tot} of 6 voted.</div></div>`;
-  });
-  return h;
-}
-
-function rGuide(){
-  const R=(i,l,d)=>`<div class="grow"><div class="gicon">${i}</div><div><div class="glabel">${l}</div><div class="gdesc">${d}</div></div></div>`;
-  return `<div class="gsec"><h3>What’s new this quarter</h3>
-    ${R('🎓','Core and electives','Team 5 shares two core courses: Strategy (MGMT 502) and Macro (ECON 501). Everything else is an elective. Click “My electives” once to pick yours, and you only see those.')}
-    ${R('🎨','Color by course','Each course has a color. Use the chips above the tabs to show one course at a time.')}
-    ${R('☑️','Your own checkboxes','Individual work (problem sets, discussions, readings) now has a checkbox per person, so checking off your problem set no longer checks it for everyone. Only Team 5 deliverables in Strategy and Macro share one checkbox. Group work in an elective is with a different team, so everyone checks their own. The avatars on each row show who has finished.')}
-    ${R('📚','Readings are hidden by default','There are about 100 readings and videos. Turn on “Show readings and videos” to see them.')}
-    ${R('🎓','Class sessions with real times','Foster Live, review sessions, and office hours come from Foster’s official Fall schedule and show on This Week for the courses you take. Team 5 is in section A, so Strategy and Macro Foster Lives show 5:00 to 6:30 PM PT. Team meetings get an “Overlaps” warning if they are ever moved on top of a Foster Live.')}
-    ${R('📅','Meetings you can move','Edit any single meeting to change its date or time, cancel it for one week, or add an extra session.')}
-    ${R('🔁','Trading a leader week','On This Week, click Change next to the leader’s name. It only affects that week, so swap both weeks when two people trade.')}
-    ${R('🌎','Three time zones','Team 5 spans Pacific (Tyler, Amadeusz, Samantha, Audrey), Central (Andrew), and Eastern (Taiwo). Every meeting shows all three, the Teams update does too, and “Team this week” shows each person’s local time.')}
-    ${R('➕','Add assignments','Anything missing, like MGMT 560 or Marketing Analytics work, can be added with “+ Add assignment”.')}
-    ${R('📆','Calendar export','Schedule tab: download every graded deadline and meeting as a calendar file.')}
-  </div>
-  <div class="gsec"><h3>Getting started</h3>
-    ${R('1','Open the tracker',`<a href="${SITE}" style="color:var(--accent);">${SITE.replace('https://','')}</a> on any device.`)}
-    ${R('2','Pick your name','Once per device. Everything you check or comment is tagged to you.')}
-    ${R('3','That’s it','Changes sync live to everyone. No refresh needed.')}
-  </div>
-  <div class="gsec"><h3>Tabs</h3>
-    ${R('⏰','Upcoming','Everything you haven’t finished, grouped by when it’s due. Check things off right here.')}
-    ${R('📆','This Week','Leader and notes, meetings, who has done what, and the week’s work grouped by course.')}
-    ${R('👤','My Tasks','Your to-do list, plus team items you own, items in progress, and anything someone is stuck on.')}
-    ${R('🗓','Schedule','All ten weeks with leaders, meetings, and your progress.')}
-    ${R('📋','All Work','Every assignment by week, with your average score once you log grades.')}
-    ${R('📣','Activity','Live feed of what the team has done.')}
-    ${R('🗳','Polls','Quick team votes.')}
-  </div>
-  <div class="gsec"><h3>On each assignment</h3>
-    ${R('☑️','Checkbox','Team items: one shared box. Everything else: your own box.')}
-    ${R('⋯','More','Opens comments, doc link, private note, “I’m stuck”, grade, and difficulty rating.')}
-    ${R('🔄','Status (team items)','Click the status chip to cycle Not started, In progress, Needs review.')}
-    ${R('🚨','I’m stuck','Flags the item red and alerts anyone online. Anyone can mark it resolved.')}
-    ${R('📊','Grades','Team grades are shared. Individual grades are only shown to you.')}
-    ${R('📓','Private notes','Stay in your browser. Nobody else sees them.')}
-  </div>
-  <div class="gsec"><h3>If something looks wrong</h3>
-    ${R('🔒','“Team database locked”','Firebase is refusing reads and writes because of its security rules. Only the project owner (Tyler) can fix it, in the Firebase console under Realtime Database, Rules.')}
-    ${R('⚠️','“Sync blocked by this network”','A VPN, ad blocker, or in-app preview is blocking Google’s script servers. The tracker also tries a second server. Open it in a normal browser tab.')}
-    ${R('✏️','A due date is wrong','Open the item with ⋯ and choose Edit date or name. It changes for everyone and shows an Edited tag.')}
-  </div>
-  <div class="gsec"><h3>Team code, backups, and new quarters</h3>
-    ${R('🔐','Team code','The data is locked to a team code. Enter it once per device. Without it, the data can’t be found, even by someone who reads the page source.')}
-    ${R('💾','Backups','Settings, Download a backup saves everything to a file. Resetting a quarter downloads one automatically first.')}
-    ${R('📥','New quarter','Settings, Load a new quarter: upload the assignment spreadsheet, check which courses are core, confirm. Everyone switches over, and old quarters stay saved.')}
-  </div>
-  <div class="gsec"><h3>Keyboard</h3><div class="gdesc" style="line-height:2.2;">
-    <span class="kbd">/</span> search &nbsp; <span class="kbd">U</span> Upcoming &nbsp; <span class="kbd">W</span> This Week &nbsp; <span class="kbd">M</span> My Tasks &nbsp; <span class="kbd">S</span> Schedule &nbsp; <span class="kbd">A</span> All Work &nbsp; <span class="kbd">L</span> Activity &nbsp; <span class="kbd">← →</span> change week &nbsp; <span class="kbd">R</span> readings on or off &nbsp; <span class="kbd">D</span> dark or light
+  const w=curW,cw=detectWeek(),I=ALL.filter(x=>x.w===w&&mine(x)&&!isLive(x)).sort(byDue),L=lead(w),mineLead=L.name===me,ln=fb.leadernotes['w'+w];
+  const late=w===cw?ALL.filter(x=>x.w<w&&isKey(x)&&mine(x)&&isLate(x)).sort(byDue):[],open=I.filter(x=>isKey(x)&&!myDone(x)),todo=[...late,...open];
+  const dn=I.filter(x=>isKey(x)&&myDone(x)),prep=I.filter(x=>!isKey(x)),pl=prep.filter(x=>!myDone(x)).length;
+  const nxt=ALL.filter(x=>x.w===w+1&&isKey(x)&&mine(x)&&!myDone(x)).sort(byDue);
+  const core=I.filter(x=>isKey(x)&&isCore(x.c)).sort((a,b)=>isTeam(b)-isTeam(a));
+  return `<div class="cols"><div>
+    <section class="panel1">${hd('Your list',todo.length?`${todo.length} to do`:I.length?'All done':'')}
+      ${dayList(todo)||`<p class="empty">${dn.length?'Everything due this week is done.':'Nothing graded is due this week.'}</p>`}
+      ${prep.length?`<button class="fold" data-f="prep" aria-expanded="${!!prefs.readings}" onclick="setReadings(!prefs.readings)">Readings and videos, ${pl?`${pl} left`:'all done'}${CHEV}</button>${prefs.readings?`<ul>${prep.map(x=>aRow(x,{date:1})).join('')}</ul>`:''}`:''}
+      ${dn.length?`<button class="fold" data-f="done" aria-expanded="${showDone}" onclick="showDone=!showDone;renderAll()">Done, ${dn.length}${CHEV}</button>${showDone?`<ul>${dn.map(x=>aRow(x)).join('')}</ul>`:''}`:''}
+      ${open.length>1?`<button class="link-btn" data-f="mark" onclick="markWeek(${w})">Mark all ${open.length} done</button>`:''}</section>
+    ${nxt.length?`<section>${hd(w===cw?'Next week':`Week ${w+1}`,`${nxt.length} due`)}<ul>${nxt.map(x=>aRow(x,{date:1})).join('')}</ul></section>`:''}
+  </div><div>
+    <section>${hd('Sessions and meetings')}${weekEvents(w)}<div class="btns"><button class="btn" data-f="addm" onclick="openMeet(${w})">Add a meeting</button></div>${fb.settings.meetLink?'':'<p class="hint">Add the Teams link in Settings to get Join buttons.</p>'}</section>
+    <section>${hd(mineLead?'From you, the lead':`From ${esc(first(L.name))}, the lead`)}
+      ${ln?.text?`<div class="note1">${esc(ln.text)}</div><div class="sm dim" style="margin-top:6px">${esc(first(ln.by||''))}, ${fmtTs(ln.ts)}</div>`:`<p class="empty" style="padding-bottom:0">${mineLead?'Tell the team what to focus on and who takes what.':'No note for this week yet.'}</p>`}
+      <div class="btns">${mineLead?`<button class="btn bacc" data-f="ln" onclick="openLeaderNotes()">${ln?.text?'Edit note':'Write a note'}</button>`:''}<button class="btn" data-f="dg" onclick="copyDigest(${w})">Copy update for Teams</button><button class="btn" data-f="tr" onclick="openLead(${w})">Trade weeks</button></div>${isSwapped(w)?`<p class="hint">Traded. The rotation had ${esc(first(rotLead(w).name))}.</p>`:''}</section>
+    ${core.length?`<section>${hd('How the team is doing')}${core.map(x=>{const s=fb.state[x.id]||{};return `<div style="padding:8px 0 12px;border-bottom:1px solid var(--line)"><button data-f="tm-${x.id}" onclick="openIt('${x.id}')" style="min-height:44px;font-weight:500">${esc(dx(x).short)}</button>${isTeam(x)?`<div class="sm dim">${s.done?`Done by ${you(s.doneBy||'')}`:{working:'In progress',review:'Needs review'}[s.status]||'Not started'}${s.done?'':s.owner?`, ${s.owner===me?'you have':esc(first(s.owner))+' has'} it`:', nobody has it yet'}</div>`:avs(x)}</div>`;}).join('')}</section>`:''}
   </div></div>`;
 }
 
+/* ================= QUARTER ================= */
+let qText='';
+const STAT={any:'Any status',todo:'To do',done:'Done',owner:'I have it',working:'In progress',stuck:'Someone is stuck',touched:'I’ve touched it'};
+function qMatch(x){
+  const sc=prefs.scope||'mine',st=prefs.stat||'any',s=fb.state[x.id]||{},q=qText.toLowerCase();
+  if(isLive(x)||!courseOk(x))return false;
+  if(q){if(!`${x.n} ${x.c} ${crs(x.c).s}`.toLowerCase().includes(q))return false;}
+  else if(sc==='mine'&&!isKey(x)||sc==='team'&&x.t!=='team')return false;
+  return {any:1,todo:!myDone(x),done:myDone(x),owner:s.owner===me,working:isTeam(x)&&!s.done&&(s.status==='working'||s.status==='review'),stuck:!!fb.blocked[x.id],
+    touched:s.owner===me||s.statusBy===me||fb.links[x.id]?.by===me||Object.values(fb.comments[x.id]||{}).some(c=>c.by===me)}[st];
+}
+function rQuarter(){
+  const sc=prefs.scope||'mine',used=Object.keys(COURSES).filter(c=>iTake(c)&&ALL.some(x=>x.c===c));
+  const g=ALL.filter(x=>isKey(x)&&courseOk(x)).map(gradeFor).filter(g=>g&&g.max),avg=g.length?Math.round(g.reduce((a,b)=>a+ +b.score,0)/g.reduce((a,b)=>a+ +b.max,0)*100):null;
+  const plain=!qText&&(prefs.stat||'any')==='any'&&prefs.course==='all';
+  const body=WEEKS.map(W=>{const I=ALL.filter(x=>x.w===W.n&&qMatch(x)).sort(byDue);const ev=plain?[...sessionsAll().filter(x=>x.w===W.n&&iTake(x.c)).map(x=>[x.d+x.s,`${fmtDay(x.d)}: ${esc(crs(x.c).s)} ${{live:'live class',rev:'review session',oh:'office hours'}[x.t]}, ${fmtIn(x.start,VIEWER_TZ)} ${zl()}`]),...closuresFor(W.n).map(c=>[c.d,`${fmtDay(c.d)}: ${esc(c.n)}, campus closed`])].sort((a,b)=>a[0]<b[0]?-1:1).map(e=>e[1]):[];
+    if(!I.length&&!ev.length)return '';const d=I.filter(myDone).length;
+    return `<section class="wk">${hd(`Week ${W.n}`,`${rangeLbl(W.n)}. ${esc(first(lead(W.n).name))} leads.${I.length?` ${d} of ${I.length} done.`:''}`)}<ul>${I.map(x=>aRow(x,{date:1})).join('')}</ul>${ev.map(e=>`<p class="sm dim">${e}</p>`).join('')}</section>`;}).join('');
+  return `<div class="tools"><input class="inp keep" id="qs" data-f="qs" type="search" placeholder="Search assignments" aria-label="Search assignments" oninput="qText=this.value.trim();renderAll()"/>
+    <select class="inp" data-f="qc" aria-label="Course" onchange="setCourse(this.value)"><option value="all">All courses</option>${used.map(c=>`<option value="${esc(c)}"${prefs.course===c?' selected':''}>${esc(crs(c).s)}</option>`).join('')}</select>
+    <select class="inp" data-f="qst" aria-label="Status" onchange="prefs.stat=this.value;savePrefs();renderAll()">${Object.entries(STAT).map(([k,l])=>`<option value="${k}"${(prefs.stat||'any')===k?' selected':''}>${l}</option>`).join('')}</select>
+    <div class="seg" role="group" aria-label="Show">${[['mine','Graded'],['team','Team work'],['all','Everything']].map(([k,l])=>`<button data-f="sc-${k}" aria-pressed="${sc===k}" onclick="prefs.scope='${k}';savePrefs();renderAll()">${l}</button>`).join('')}</div></div>
+    <div class="btns"><button class="btn" data-f="qa" onclick="openCustom()">Add an assignment</button><button class="btn" data-f="qe" onclick="openElectives()">Your electives</button><button class="btn" data-f="qi" onclick="exportICS()">Add to your calendar</button></div>
+    ${avg===null?'':`<p style="margin-top:18px">Your average is <b>${avg}%</b> across ${g.length} score${g.length>1?'s':''}, including team scores. <span class="dim">Only you see this.</span></p>`}
+    ${body||`<p class="empty">Nothing matches. Try another word, or choose Everything.</p>`}
+    ${HIDDEN.length?`<section class="wk">${hd('Removed from the tracker',HIDDEN.length)}${HIDDEN.map(x=>`<div class="act"><div><b>${esc(x.n)}</b><div class="sm dim">${esc(crs(x.c).s)}, due ${fmtDay(x.due)}. Removed by ${esc(first(x.edited.by||''))}.</div></div><button class="btn" data-f="uh-${x.id}" onclick="unhideItem('${x.id}')">Restore</button></div>`).join('')}</section>`:''}`;
+}
+
+/* ================= TEAM ================= */
+let moreLog=false;
+function rTeam(){
+  const cw=detectWeek(),on=onlineNames(),now=new Date(),K=ALL.filter(x=>x.w===cw&&isKey(x)&&isCore(x.c));
+  const polls=Object.entries(fb.polls||{}).sort((a,b)=>(b[1].ts||0)-(a[1].ts||0)),log=fb.log.slice(0,moreLog?120:8);
+  return `<div class="cols"><div>
+    <section>${hd('Teammates',`Week ${cw}, shared courses`)}${MEM.map(m=>{const d=K.filter(x=>doneBy(x,m.name)).length,st=ALL.filter(x=>fb.blocked[x.id]?.by===m.name),own=ALL.filter(x=>fb.state[x.id]?.owner===m.name&&!fb.state[x.id]?.done);
+      return `<div class="per"><span class="av${on.has(m.name)?' here':''}">${m.init}</span><div><b>${esc(first(m.name))}${m.name===me?' (you)':''}</b><div class="sm dim">${fmtIn(now,m.tz)} ${TZL[m.tz]}${on.has(m.name)?', online':''}${lead(cw).name===m.name?', leading this week':''}${own.length?`, has ${own.length} team item${own.length>1?'s':''}`:''}</div>${st.map(x=>`<button class="sm bad" style="min-height:44px;display:block" data-f="st-${x.id}" onclick="openIt('${x.id}')">Stuck on ${esc(dx(x).short)}</button>`).join('')}</div><span class="sm">${K.length?`${d} of ${K.length} done`:'Nothing due'}</span></div>`;}).join('')}</section>
+    <section>${hd('Recent activity')}${log.length?log.map(e=>`<div class="act"><div><b>${esc(first(e.who))}</b> ${esc(e.action)}${e.label&&e.label!==e.id||BYID[e.id]?` ${esc(BYID[e.id]?label(e.id):e.label)}`:''}</div><span class="sm dim">${fmtTs(e.ts)}</span></div>`).join(''):'<p class="empty">Nothing yet this quarter. Checkmarks, comments and trades show up here.</p>'}${fb.log.length>8?`<button class="link-btn" data-f="ml" onclick="moreLog=!moreLog;renderAll()">${moreLog?'Show less':'Show more'}</button>`:''}</section>
+  </div><div>
+    <section>${hd('Announcement')}${fb.announce?.text?`<div class="note1">${esc(fb.announce.text)}</div>`:'<p class="empty" style="padding-bottom:0">Pin a message to the top of everyone’s week.</p>'}<div class="btns"><button class="btn" data-f="an" onclick="openAnnouncement()">${fb.announce?.text?'Edit or clear':'Pin a message'}</button></div></section>
+    <section>${hd('Polls')}${polls.map(([pid,p])=>{const v=p.votes||{},tot=Object.keys(v).length,my=v[uk(me)];
+      return `<div style="padding:14px 0;border-bottom:1px solid var(--line)"><b style="font-weight:600">${esc(p.q)}</b>${(p.opts||[]).map((o,i)=>{const wh=Object.entries(v).filter(([,x])=>x===i).map(([k])=>first(k.replace(/_/g,' ')));return `<button class="opt" data-f="p-${pid}${i}" aria-pressed="${my===i}" onclick="votePoll('${pid}',${i})"><i style="width:${tot?wh.length/tot*100:0}%"></i><span>${esc(o)}</span><span class="sm">${esc(wh.join(', '))||'0'}</span></button>`;}).join('')}<div class="hint">${esc(first(p.by||''))}, ${fmtTs(p.ts)}. ${tot} of ${MEM.length} voted.${p.by===me?` <button class="link-btn danger" data-f="dp-${pid}" onclick="deletePoll('${pid}')">Delete</button>`:''}</div></div>`;}).join('')||'<p class="empty" style="padding-bottom:0">Ask the team something and see votes live.</p>'}<div class="btns"><button class="btn" data-f="np" onclick="openPollModal()">Start a poll</button></div></section>
+    <section>${hd('Who leads when')}${WEEKS.map(W=>`<div class="per l"><span class="sm dim">Week ${W.n}</span><span style="${W.n===cw?'font-weight:600':''}">${esc(first(lead(W.n).name))}${W.n===cw?', now':''}${isSwapped(W.n)?' <span class="sm dim">(traded)</span>':''}</span><button class="link-btn sm" data-f="ld-${W.n}" onclick="openLead(${W.n})" aria-label="Change who leads week ${W.n}">Change</button></div>`).join('')}</section>
+  </div></div>`;
+}
+
+/* ================= ONE ASSIGNMENT ================= */
+let openItem='';
+function openIt(id){openItem=id;delete _html['item-body'];subOpen[id]=null;closeModal('find-modal');showModal('item-modal');put('item-body',rItem(BYID[id]));document.getElementById('item-body').scrollTop=0;}
+function setStatus(id,v){
+  const x=BYID[id];if(!ready()||!x)return;const s=fb.state[id]||{};
+  if(v==='done'){if(!myDone(x))tog(id);return;}
+  if(!isTeam(x)){if(myDone(x))tog(id);return;}
+  db.ref(`${P}/state/${id}`).update({...(s.done?{done:false,doneBy:me,doneTs:TS()}:{}),status:v,statusBy:me,statusTs:TS()});
+  logAct(`set ${{todo:'Not started',working:'In progress',review:'Needs review'}[v]} on`,id);
+}
+function rItem(x){
+  const id=x.id,D=dx(x),team=isTeam(x),s=fb.state[id]||{},done=myDone(x),sb=subOpen[id],link=fb.links[id],blk=fb.blocked[id],g=gradeFor(x),rt=ratingInfo(x),pn=privNotes[id]||'';
+  const th=Object.entries(fb.comments[id]||{}).sort((a,b)=>(a[1].ts||0)-(b[1].ts||0)),st=done?'done':s.status||'todo';
+  const S=team?[['todo','To do'],['working','Working'],['review','Review'],['done','Done']]:[['todo','Not done'],['done','Done']];
+  const kind=team?'Team work, one checkbox for everyone.':isElecTeam(x)?'Group project. You check off your own.':x.g==='Y'?'On your own.':x.g==='O'?'Optional.':'Prep, not graded.';
+  const pt=VIEWER_TZ===DUE_TZ||dueT(x).endsWith('PT')?'':` (${fmt12(D.at)} PT)`;
+  let p='';
+  if(sb==='link')p=`<div class="panel"><input class="inp grow keep" id="li_${id}" type="url" placeholder="https://" aria-label="Link" value="${esc(link?.url||'')}"/><input class="inp grow keep" id="ll_${id}" placeholder="Name, such as Draft" aria-label="Name" value="${esc(link?.label||'')}"/><button class="btn bacc" onclick="saveLink('${id}')">Save link</button>${link?`<button class="btn danger" onclick="delLink('${id}')">Remove</button>`:''}</div>`;
+  let q='';
+  if(sb==='grade')q=`<div class="panel"><input class="inp num keep" id="gs_${id}" type="number" min="0" step="any" aria-label="Score" value="${g?g.score:''}"/><span>out of</span><input class="inp num keep" id="gm_${id}" type="number" min="1" step="any" aria-label="Out of" value="${g?g.max:100}"/><button class="btn bacc" onclick="saveGrade('${id}')">Save score</button>${g?`<button class="btn danger" onclick="delGrade('${id}')">Remove</button>`:''}</div><p class="hint">${team?'The whole team sees this score.':'Only you see this. It stays on this device, not in the team’s data.'}</p>`;
+  if(sb==='edit')q=`<div class="panel"><input class="inp grow keep" id="en_${id}" aria-label="Name" value="${esc(x.n)}"/><input type="date" class="inp keep" id="ed_${id}" aria-label="Due date" value="${x.due}"/><button class="btn bacc" onclick="saveEdit('${id}')">Save for the team</button>${x.edited?`<button class="btn" onclick="clearEdit('${id}')">Undo edits</button>`:''}${x.custom?`<button class="btn danger" onclick="delCustom('${x.cid}')">Delete</button>`:`<button class="btn danger" onclick="hideItem('${id}')">Remove from the tracker</button>`}</div><p class="hint">Use this when a professor moves a date. Everyone sees the change.</p>`;
+  return `<div class="mh"><span class="dim sm">${esc(D.num||crs(x.c).full)}</span>${CLOSE('item-modal')}</div>
+    <div class="modal-t">${esc(D.n)}</div><p class="dim">${dot(x.c)}${esc(crs(x.c).full)}. ${kind}</p>
+    <p style="margin-top:12px"><b class="${isLate(x)?'bad':''}">${isLate(x)?'Late, was due':done?'Was due':'Due'} ${fmtDay(x.due,{weekday:'long',month:'long',day:'numeric'})}</b><br>${dueT(x)}${pt}${D.note?`<br><span class="dim">${esc(D.note[0].toUpperCase()+D.note.slice(1))}</span>`:''}${x.edited?`<br><span class="dim">Edited by ${esc(first(x.edited.by||''))}${x.edited.due&&x.orig.due!==x.edited.due?`, originally due ${fmtDay(x.orig.due)}`:''}</span>`:''}</p>
+    <section><div class="seg" role="group" aria-label="Status">${S.map(([k,l])=>`<button data-f="s-${k}" aria-pressed="${st===k}" onclick="setStatus('${id}','${k}')">${l}</button>`).join('')}</div>
+      ${blk?`<p class="bad" style="margin-top:12px">${you(blk.by)} ${blk.by===me?'are':'is'} stuck, ${fmtTs(blk.ts)}</p>`:''}
+      <div class="btns">${link?`<a class="btn" href="${esc(/^https?:/i.test(link.url)?link.url:'#')}" target="_blank" rel="noopener">Open ${esc(link.label||'the doc')}</a>`:''}<button class="btn" data-f="lk" aria-expanded="${sb==='link'}" onclick="sub('${id}','link')">${link?'Change link':'Add a doc link'}</button>${!done||blk?`<button class="btn${blk?' stuck':''}" data-f="bl" onclick="toggleBlocked('${id}')">${blk?(blk.by===me?'I’m unstuck':'Mark as solved'):'I’m stuck'}</button>`:''}</div>${p}</section>
+    ${team?`<section><h3><label for="ow">Who has it</label></h3><select class="inp" id="ow" data-f="ow" style="width:100%" onchange="setOwner('${id}',this.value)"><option value="">Nobody yet</option>${MEM.map(m=>`<option value="${esc(m.name)}"${s.owner===m.name?' selected':''}>${esc(first(m.name))}</option>`).join('')}</select></section>`:`<section><h3>Who’s done</h3>${avs(x)}</section>`}
+    <section><h3>Comments</h3>${th.map(([cid,c])=>`<div class="cm"><div class="cmh"><b>${esc(first(c.by||''))}</b><span class="sm dim">${fmtTs(c.ts)}</span>${c.by===me?`<button class="link-btn sm" data-f="dc-${cid}" onclick="delComment('${id}','${cid}')">Delete</button>`:''}</div>${esc(c.text)}</div>`).join('')||'<p class="dim">No comments yet.</p>'}
+      <textarea class="inp keep" id="ci_${id}" rows="2" style="margin-top:8px" aria-label="Comment" placeholder="Write to the team" onkeydown="if(event.key==='Enter'&&(event.ctrlKey||event.metaKey))submitComment('${id}')"></textarea><div class="btns"><button class="btn bacc" onclick="submitComment('${id}')">Post comment</button></div></section>
+    <section><h3><label for="pn_${id}">Private note</label></h3><textarea class="inp keep" id="pn_${id}" rows="2" placeholder="Only you see this, on this device">${esc(pn)}</textarea><div class="btns"><button class="btn" onclick="savePrivNote('${id}')">Save note</button></div></section>
+    <section>${done?`<h3>How hard was it?</h3><div class="stars">${[1,2,3].map(n=>`<button class="star${rt.mine>=n?' on':''}" data-f="r${n}" aria-label="${['','Easy','Medium','Hard'][n]}" aria-pressed="${rt.mine===n}" onclick="setRating('${id}',${n})">★</button>`).join('')}</div>${rt.n?`<p class="hint">Team average: ${['','easy','medium','hard'][Math.round(rt.avg)]}, from ${rt.n} rating${rt.n>1?'s':''}.</p>`:''}`:''}
+      <div class="btns">${done&&x.g==='Y'?`<button class="btn" data-f="gr" aria-expanded="${sb==='grade'}" onclick="sub('${id}','grade')">${g?`Score: ${g.score} of ${g.max}`:team?'Add the team score':'Add your score'}</button>`:''}<button class="btn" data-f="ed" aria-expanded="${sb==='edit'}" onclick="sub('${id}','edit')">Change date or name</button></div>${q}</section>`;
+}
+
+/* ================= MENU AND SEARCH ================= */
+function openMenu(){if(!me){openPicker();return;}delete _html['menu-body'];showModal('menu-modal');put('menu-body',rMenu());document.getElementById('menu-body').scrollTop=0;}
+function rMenu(){
+  const R=(t,d,f)=>`<button class="mn" onclick="closeModal('menu-modal');${f}"><b>${t}</b><span class="sm dim">${d}</span></button>`,on=[...onlineNames()].filter(n=>n!==me);
+  return `<div class="mh"><div class="modal-t">Menu</div>${CLOSE('menu-modal')}</div>
+    <p class="dim">You are ${esc(first(me))}. ${on.length?`${esc(on.map(first).join(', '))} online now.`:'Nobody else is online.'}</p>
+    <section><h3>Appearance</h3><div class="seg" role="group" aria-label="Appearance">${[['','Auto'],['light','Light'],['dark','Dark']].map(([k,l])=>`<button data-f="th-${k}" aria-pressed="${(prefs.theme||'')===k}" onclick="setTheme('${k}')">${l}</button>`).join('')}</div></section>
+    <section style="margin-top:12px">${R('Search','Find an assignment, week or course','openFind()')}${R('Your electives','Pick them once and your list only shows your classes','openElectives()')}${R('Add an assignment','For anything Canvas adds later','openCustom()')}${R('Add the quarter to your calendar','Downloads due dates, classes and meetings','exportICS()')}
+    ${R('Settings','Meeting times, Teams link, quarter, backup and team code','openSettings()')}${R('How this works','A short guide','sw(\'guide\')')}${R('Change your name','If you picked the wrong one on this device','openPicker()')}</section>`;
+}
+function setTheme(k){prefs.theme=k||null;applyTheme();savePrefs();renderAll();}
+function openFind(){if(isOpen('gate')||isOpen('picker'))return;['item-modal','menu-modal'].forEach(closeModal);const q=document.getElementById('fq');q.value='';showModal('find-modal');renderHits();q.focus();}
+function renderHits(){
+  const t=document.getElementById('fq').value.trim().toLowerCase(),H=(b,s,f)=>`<button class="hit" onclick="${f}"><b>${b}</b><span class="sm dim">${s}</span></button>`;
+  const L=t?[...WEEKS.filter(w=>`week ${w.n}`===t||('week '+w.n).startsWith(t)).map(w=>H(`Week ${w.n}`,rangeLbl(w.n),`closeModal('find-modal');setWk(${w.n})`)),
+    ...Object.keys(COURSES).filter(c=>c!=='OTHER'&&iTake(c)&&`${c} ${crs(c).s} ${crs(c).full}`.toLowerCase().includes(t)).map(c=>H(dot(c)+esc(crs(c).full),'Course',`closeModal('find-modal');prefs.stat='any';prefs.scope='all';setCourse('${esc(c)}');sw('quarter')`))]:[];
+  const I=ALL.filter(x=>mine(x)&&!isLive(x)&&(t?`${x.n} ${x.c} ${crs(x.c).s} week ${x.w}`.toLowerCase().includes(t):isKey(x)&&!myDone(x))).sort(byDue).slice(0,t?25:6);
+  put('fr',[...L,...I.map(x=>H(esc(dx(x).n),fmtDay(x.due,{month:'short',day:'numeric'}),`openIt('${x.id}')`))].join('')||'<p class="empty">Nothing matches. Try a case name, a course or “week 4”.</p>');
+}
+function setCourse(c){if(c!=='all'&&!iTake(c))c='all';prefs.course=c;savePrefs();renderAll();}
+function setReadings(v){prefs.readings=v;savePrefs();renderAll();}
+function ratingInfo(x){const r=fb.ratings[x.id]||{};const v=Object.values(r).map(Number).filter(Boolean);return {mine:+(r[uk(me)]||0),avg:v.length?v.reduce((a,b)=>a+b,0)/v.length:0,n:v.length};}
+
+/* ================= GUIDE ================= */
+function rGuide(){
+  const S=(t,L)=>`<section class="gsec">${hd(t)}<dl>${L.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl></section>`,core=Object.keys(COURSES).filter(c=>c!=='OTHER'&&isCore(c)).map(c=>crs(c).s).join(' and ');
+  return S('Start here',[['Open it anywhere','Use the same link on your phone and laptop. On a phone, choose Add to Home Screen in the browser’s share menu to open it like an app.'],['Pick your name once per device','Your checkmarks and comments are saved under it.'],['Changes show up for everyone right away','You never need to refresh.']])
+   +S('The three pages',[['This week','What you owe next, your list, class sessions and meetings, the lead’s note, and how the team is doing. Tap a week on the line to look ahead or back.'],['Quarter','Every assignment by week. Search it, or filter by course and status. Everything also shows readings and videos.'],['Team','Who’s online and who’s stuck, polls, the lead rotation and recent activity.']])
+   +S('On an assignment',[['The circle marks it done',`Team work in ${esc(core)} has one circle for all six of us. For everything else, you check your own.`],['Tap the name for the rest','Status, who has it, comments, the shared doc and the due date in your time zone.'],['I’m stuck','Shows your name in red on the item and alerts anyone who’s online. Anyone can mark it solved.'],['Change date or name','Use it when a professor moves something. It changes for everyone.']])
+   +S('What others can see',[['Shared with the team','Checkmarks, comments, links, polls, difficulty ratings and team scores.'],['Only on your device','Your personal scores and private notes. They don’t follow you to another phone or laptop, and backups don’t include them.']])
+   +S('Leading a week',[['Write a note','It shows on everyone’s week. Only that week’s lead can write it.'],['Copy update for Teams','Puts the week’s work, meetings and anything stuck on your clipboard, ready to paste in the chat.'],['Trade weeks','Changes the lead for one week. If two people trade, change both weeks.']])
+   +S('Settings and fixes',[['Not saving','The team database is refusing access. Tyler can fix it in the Firebase console, under Realtime Database, Rules.'],['Sync blocked here','A work VPN or an ad blocker is in the way. Try another network or a normal browser tab.'],['Backups','Settings has Download a backup. Keep the file private.'],['Changing quarters','Settings switches the quarter for the whole team. Past quarters stay saved.']])
+   +`<section class="gsec">${hd('Keyboard')}<p style="line-height:2.200;padding-top:10px"><span class="kbd">Ctrl K</span> or <span class="kbd">/</span> search, <span class="kbd">W</span> this week, <span class="kbd">Q</span> quarter, <span class="kbd">T</span> team, <span class="kbd">←</span> <span class="kbd">→</span> change week, <span class="kbd">R</span> readings, <span class="kbd">D</span> dark or light, <span class="kbd">Esc</span> close</p><p class="hint" style="margin-top:28px">Photo: <a href="https://npgallery.nps.gov/AssetDetail/522c96a0-9a05-47b1-8d9a-c11597f8793f" target="_blank" rel="noopener">Mount Rainier in Winter</a>, National Park Service, public domain.</p></section>`;
+}
+
 /* ================= ACTIONS ================= */
-function tog(id){
+function tog(id,undo){
   if(!ready()){renderAll();return;}
   const x=BYID[id];if(!x)return;
   const was=myDone(x);
@@ -1602,10 +1298,11 @@ function tog(id){
   if(!was&&fb.blocked[id]?.by===me)db.ref(`${P}/blocked/${id}`).remove();
   if(isKey(x))logAct(was?'unchecked':'finished',id);
   checkCelebration();renderAll();
+  if(!undo&&!was)toast(isTeam(x)?'Done for the whole team':'Done','tok',()=>tog(id,true));
 }
 function markWeek(w){
   if(!ready())return;
-  const list=ALL.filter(x=>x.w===w&&vis(x)&&!myDone(x));
+  const list=ALL.filter(x=>x.w===w&&isKey(x)&&mine(x)&&!myDone(x));
   if(!list.length)return;
   if(!confirm(`Mark ${list.length} item${list.length>1?'s':''} done? Team items will be checked for everyone.`))return;
   const u={};
@@ -1613,19 +1310,12 @@ function markWeek(w){
   db.ref(P).update(u);logAct(`marked ${list.length} week ${w} items done`,'');
   toast(`Marked ${list.length} done`,'tok');
 }
-function cycleStatus(id){
-  if(!ready())return;
-  const s=fb.state[id]||{},nx={todo:'working',working:'review',review:'todo'}[s.status||'todo'];
-  db.ref(`${P}/state/${id}`).update({status:nx,statusBy:me,statusTs:TS()});
-  logAct(`set ${{todo:'Not started',working:'In progress',review:'Needs review'}[nx]} on`,id);
-}
-function toggleOpen(id){open[id]=!open[id];if(!open[id])subOpen[id]=null;renderAll();if(open[id])setTimeout(()=>document.getElementById('ci_'+id)?.focus({preventScroll:true}),60);}
 function sub(id,k){subOpen[id]=subOpen[id]===k?null:k;renderAll();setTimeout(()=>{const el=document.getElementById({link:'li_',grade:'gs_',note:'pn_',edit:'ed_'}[k]+id);el&&el.focus();},60);}
 function setOwner(id,name){
   if(!ready())return;
   db.ref(`${P}/state/${id}`).update({owner:name||null});
   if(name)logAct(`made ${first(name)} owner of`,id);
-  subOpen[id]=null;
+  subOpen[id]=null;renderAll();
 }
 function saveLink(id){
   if(!ready())return;
@@ -1640,16 +1330,22 @@ function toggleBlocked(id){
   if(!ready())return;
   const b=fb.blocked[id];
   if(b){db.ref(`${P}/blocked/${id}`).remove();logAct(b.by===me?'got unstuck on':`resolved ${first(b.by)}’s block on`,id);toast('Marked resolved','tok');}
-  else{db.ref(`${P}/blocked/${id}`).set({by:me,ts:TS()});logAct('is stuck on',id);toast('Flagged. Anyone online gets an alert.','twarn');open[id]=true;}
+  else{db.ref(`${P}/blocked/${id}`).set({by:me,ts:TS()});logAct('is stuck on',id);toast('Flagged. Anyone online gets an alert.','twarn');}
 }
 function saveGrade(id){
   const x=BYID[id],sc=parseFloat(document.getElementById('gs_'+id).value),mx=parseFloat(document.getElementById('gm_'+id).value);
   if(isNaN(sc)||isNaN(mx)||mx<=0||sc<0){toast('Enter a score and a max','terr');return;}
-  db.ref(`${P}/grades/${id}/${isTeam(x)?'team':uk(me)}`).set({score:sc,max:mx,by:me,ts:TS()});
-  if(isTeam(x))logAct(`logged the team grade (${sc}/${mx}) for`,id);
-  subOpen[id]=null;toast(`Saved ${sc}/${mx}`,'tok');
+  if(!ready())return;
+  if(isTeam(x)){db.ref(`${P}/grades/${id}/team`).set({score:sc,max:mx,by:me,ts:TS()});logAct(`logged the team score (${sc}/${mx}) for`,id);}
+  else{const v={...myScores(),[id]:{score:sc,max:mx,ts:Date.now()}};try{writeScores(QCFG.id,me,v);}catch(e){toast('This browser would not save it','terr');return;}_sc.k='';}
+  subOpen[id]=null;renderAll();toast(`Saved ${sc}/${mx}`,'tok');
 }
-function delGrade(id){const x=BYID[id];db.ref(`${P}/grades/${id}/${isTeam(x)?'team':uk(me)}`).remove();subOpen[id]=null;}
+function delGrade(id){
+  if(!ready())return;const x=BYID[id];
+  if(isTeam(x))db.ref(`${P}/grades/${id}/team`).remove();
+  else{const v={...myScores()};delete v[id];writeScores(QCFG.id,me,v);_sc.k='';}
+  subOpen[id]=null;renderAll();
+}
 function setRating(id,n){if(!ready())return;const r=db.ref(`${P}/ratings/${id}/${uk(me)}`);if(ratingInfo(BYID[id]).mine===n)r.remove();else r.set(n);}
 function savePrivNote(id){const t=document.getElementById('pn_'+id).value.trim();if(t)privNotes[id]=t;else delete privNotes[id];localStorage.setItem(notesKey(),JSON.stringify(privNotes));subOpen[id]=null;renderAll();toast('Note saved on this device','tok');}
 function delPrivNote(id){delete privNotes[id];localStorage.setItem(notesKey(),JSON.stringify(privNotes));subOpen[id]=null;renderAll();}
@@ -1660,8 +1356,6 @@ function submitComment(id){
   el.value='';delete el.dataset.dirty;logAct('commented on',id);
 }
 function delComment(id,cid){db.ref(`${P}/comments/${id}/${cid}`).remove();}
-function chW(d){curW=Math.max(1,Math.min(NW(),curW+d));renderAll();}
-function goWk(w){curW=w;sw('week');}
 
 /* Team corrections to the baked-in list */
 function saveEdit(id){
@@ -1676,7 +1370,7 @@ function saveEdit(id){
   subOpen[id]=null;toast('Updated for the team','tok');
 }
 function clearEdit(id){db.ref(`${P}/overrides/${id}`).remove();subOpen[id]=null;toast('Back to the original','tok');}
-function hideItem(id){if(!ready())return;if(!confirm('Remove this from the tracker for everyone? You can restore it from All Work.'))return;db.ref(`${P}/overrides/${id}`).update({hidden:true,by:me,ts:TS()});logAct('removed from the tracker:',id);open[id]=false;}
+function hideItem(id){if(!ready())return;if(!confirm('Remove this from the tracker for everyone? You can restore it from Quarter.'))return;db.ref(`${P}/overrides/${id}`).update({hidden:true,by:me,ts:TS()});logAct('removed from the tracker:',id);closeModal('item-modal');}
 function unhideItem(id){db.ref(`${P}/overrides/${id}/hidden`).remove();}
 
 /* Week leader swaps */
@@ -1715,9 +1409,9 @@ function saveElectives(){
 function openCustom(){
   if(!ready())return;
   document.getElementById('cust-c').innerHTML=Object.entries(COURSES).map(([c,k])=>`<option value="${esc(c)}">${c==='OTHER'?'Other':esc(c)} ${esc(k.full)}</option>`).join('');
-  document.getElementById('cust-c').value=ELECTIVES.find(c=>takes(me,c)===true&&c!=='FIN 558')||'MGMT 502';
+  document.getElementById('cust-c').value=ELECTIVES.find(c=>takes(me,c)===true&&c!=='FIN 558')||Object.keys(COURSES).find(c=>c!=='OTHER'&&isCore(c))||'OTHER';
   document.getElementById('cust-n').value='';
-  document.getElementById('cust-due').value=WEEKS[curW-1].e>todayStr()?addDays(todayStr(),3):WEEKS[curW-1].e;
+  document.getElementById('cust-due').value=WEEKS[curW-1].e>todayStr()&&WEEKS[curW-1].s<=todayStr()?addDays(todayStr(),3):WEEKS[curW-1].e;
   showModal('cust-modal');
 }
 function saveCustom(){
@@ -1727,9 +1421,9 @@ function saveCustom(){
   db.ref(`${P}/custom`).push(d);
   logAct(`added an assignment: ${crs(c).s}, ${n}`,'');
   closeModal('cust-modal');
-  toast(t==='read'&&!prefs.readings?`Added. Turn on “Show readings and videos” to see it.`:`Added ${n}`,'tok');
+  toast(`Added ${n}`,'tok');
 }
-function delCustom(cid){if(!confirm('Delete this assignment for everyone?'))return;db.ref(`${P}/custom/${cid}`).remove();toast('Deleted','tok');}
+function delCustom(cid){if(!confirm('Delete this assignment for everyone?'))return;db.ref(`${P}/custom/${cid}`).remove();closeModal('item-modal');toast('Deleted','tok');}
 
 /* Digest */
 function copyDigest(w){
@@ -1737,7 +1431,7 @@ function copyDigest(w){
   const L=[`Team 5 | Week ${w} (${rangeLbl(w)})`,`Leader: ${m.name}`];
   if(ln?.text)L.push('',`Leader notes: ${ln.text}`);
   const team=key.filter(isTeam);
-  if(team.length){L.push('','Team deliverables:');team.forEach(x=>{const s=fb.state[x.id]||{};L.push(`  ${s.done?'✅':'⬜'} ${crs(x.c).s}: ${x.n} (due ${fmtDay(x.due)})${s.owner&&!s.done?`, owner ${first(s.owner)}`:''}`);});}
+  if(team.length){L.push('','Team deliverables:');team.forEach(x=>{const s=fb.state[x.id]||{};L.push(`  ${s.done?'✅':'⬜'} ${crs(x.c).s}: ${x.n} (due ${fmtDay(x.due)}, ${fmt12(dx(x).at)} PT)${s.owner&&!s.done?`, owner ${first(s.owner)}`:''}`);});}
   const ind=key.filter(x=>!isTeam(x));
   if(ind.length){L.push('','Individual graded work:');ind.forEach(x=>{const c=MEM.filter(mm=>doneBy(x,mm.name)).length;L.push(`  ${crs(x.c).s}: ${x.n} (due ${fmtDay(x.due)}), ${c}/6 done`);});}
   const st=ALL.filter(x=>x.w===w&&fb.blocked[x.id]);
@@ -1757,7 +1451,7 @@ function icsUtc(d){return d.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
 function fold(l){const o=[];while(l.length>74){o.push(l.slice(0,74));l=' '+l.slice(74);}o.push(l);return o.join('\r\n');}
 function exportICS(){
   const stamp=icsUtc(new Date()),L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Team5//Tracker//EN','CALSCALE:GREGORIAN',`X-WR-CALNAME:Team 5 ${(QCFG||QA).label}`];
-  ALL.filter(x=>isKey(x)&&mine(x)).forEach(x=>L.push('BEGIN:VEVENT',`UID:${x.id}@team5tracker`,`DTSTAMP:${stamp}`,`DTSTART;VALUE=DATE:${x.due.replace(/-/g,'')}`,`DTEND;VALUE=DATE:${addDays(x.due,1).replace(/-/g,'')}`,`SUMMARY:${icsEsc(`${crs(x.c).s}: ${x.n}${isTeam(x)?' (Team)':''}`)}`,`DESCRIPTION:${icsEsc(`${x.c}. Due 11:59 PM PT. ${SITE}`)}`,'TRANSP:TRANSPARENT','END:VEVENT'));
+  ALL.filter(x=>isKey(x)&&mine(x)).forEach(x=>L.push('BEGIN:VEVENT',`UID:${x.id}@team5tracker`,`DTSTAMP:${stamp}`,`DTSTART;VALUE=DATE:${x.due.replace(/-/g,'')}`,`DTEND;VALUE=DATE:${addDays(x.due,1).replace(/-/g,'')}`,`SUMMARY:${icsEsc(`${crs(x.c).s}: ${x.n}${isTeam(x)?' (Team)':''}`)}`,`DESCRIPTION:${icsEsc(`${x.c}. Due ${fmt12(dx(x).at)} PT. ${SITE}`)}`,'TRANSP:TRANSPARENT','END:VEVENT'));
   sessionsAll().filter(x=>iTake(x.c)).forEach(x=>L.push('BEGIN:VEVENT',`UID:${x.id}${x.sec}@team5tracker`,`DTSTAMP:${stamp}`,`DTSTART:${icsUtc(x.start)}`,`DTEND:${icsUtc(x.end)}`,`SUMMARY:${icsEsc(`${x.t==='live'?'':'Optional: '}${crs(x.c).s} ${SES_LBL[x.t]}`)}`,`DESCRIPTION:${icsEsc(`${x.c}${INST[x.c]?', '+INST[x.c]:''}`)}`,...(x.t==='live'?[]:['TRANSP:TRANSPARENT']),'END:VEVENT'));
   CLOSURES.forEach(c=>L.push('BEGIN:VEVENT',`UID:closed-${c.d}@team5tracker`,`DTSTAMP:${stamp}`,`DTSTART;VALUE=DATE:${c.d.replace(/-/g,'')}`,`DTEND;VALUE=DATE:${addDays(c.d,1).replace(/-/g,'')}`,`SUMMARY:${icsEsc('Campus closed: '+c.n)}`,'TRANSP:TRANSPARENT','END:VEVENT'));
   allMeetings().filter(m=>!m.cancelled).forEach(m=>L.push('BEGIN:VEVENT',`UID:w${m.w}-${m.key}@team5tracker`,`DTSTAMP:${stamp}`,`DTSTART:${icsUtc(m.start)}`,`DTEND:${icsUtc(m.end)}`,`SUMMARY:${icsEsc('Team 5: '+m.label)}`,...(fb.settings.meetLink?[`LOCATION:${icsEsc('Microsoft Teams')}`,`DESCRIPTION:${icsEsc('Join: '+fb.settings.meetLink)}`]:[]),'END:VEVENT'));
@@ -1788,15 +1482,13 @@ function openLeaderNotes(){document.getElementById('ln-title').textContent=`Lead
 function saveLeaderNotes(){db.ref(`${P}/leadernotes/w${curW}`).set({text:document.getElementById('ln-input').value.trim(),by:me,ts:TS()});closeModal('ln-modal');toast('Notes saved','tok');}
 
 /* Picker, theme, settings */
-function buildPicker(){document.getElementById('pgrid').innerHTML=MEM.map(m=>`<button class="pbtn" onclick="pickMe('${esc(m.name)}')">${av(m,32)}${esc(m.name)}</button>`).join('');}
+function buildPicker(){document.getElementById('pgrid').innerHTML=MEM.map(m=>`<button class="pbtn" onclick="pickMe('${esc(m.name)}')">${av(m)}${esc(first(m.name))}</button>`).join('');}
 function openPicker(){if(document.getElementById('gate').classList.contains('show'))return;showModal('picker');}
-function pickMe(n){me=n;savePrefs();closeModal('picker');updateYou();heartbeat();celebBase=null;checkCelebration();toast(`Welcome, ${first(n)}`,'tok');renderAll();}
-function updateYou(){const m=memOf(me),d=document.getElementById('youdot');document.getElementById('youname').textContent=me?first(me):'Pick name';if(m){d.style.background=m.bg;d.style.color=m.cl;d.textContent=m.init;}}
+function pickMe(n){me=n;savePrefs();closeModal('picker');oldScores=[];findOldScores();heartbeat();celebBase=null;checkCelebration();toast(`Welcome, ${first(n)}`,'tok');renderAll();}
 const MQ=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):{matches:true};
 function effTheme(){return prefs.theme||(MQ.matches?'dark':'light');}
-function applyTheme(){const t=effTheme();document.documentElement.setAttribute('data-theme',t);const b=document.getElementById('theme-btn');b.textContent=t==='dark'?'🌙':'☀️';b.title=prefs.theme?'Light or dark (D). Double-click to follow your system again.':'Following your system setting (D to switch)';}
+function applyTheme(){const t=effTheme();document.documentElement.setAttribute('data-theme',t);}
 MQ.addEventListener&&MQ.addEventListener('change',()=>{if(!prefs.theme)applyTheme();});
-function toggleTheme(){prefs.theme=effTheme()==='dark'?'light':'dark';applyTheme();savePrefs();}
 function openSettings(){
   if(!P){openGate();return;}
   const opts=[...Object.values(BUILTIN).map(q=>[q.id,q.label]),...Object.entries(QLIST).filter(([id])=>!BUILTIN[id]).map(([id,v])=>[id,v.label])];
@@ -1820,31 +1512,29 @@ function resetQuarter(){
   if(prompt(`This erases all ${QCFG.label} tracker data for everyone. A backup downloads first. Type RESET to confirm.`)!=='RESET'){toast('Nothing was reset','twarn');return;}
   exportBackup(true).then(()=>{const keep=fb.settings;db.ref(P).set({settings:keep});closeModal('set-modal');toast(`${QCFG.label} data reset. Backup saved to your downloads.`,'tok');});
 }
-function showModal(id){document.getElementById(id).classList.add('show');}
-function closeModal(id){document.getElementById(id).classList.remove('show');}
+const isOpen=id=>document.getElementById(id).classList.contains('show');
+let backTo=null;
+function lockPage(){const on=!!document.querySelector('.overlay.show');document.querySelectorAll('.app,.side,.bot').forEach(e=>e.inert=on);document.body.style.overflow=on?'hidden':'';return on;}
+function showModal(id){if(!document.querySelector('.overlay.show')){const a=document.activeElement;backTo=a&&a.dataset?a.dataset.f||a.id:null;}const o=document.getElementById(id);o.classList.add('show');lockPage();o.querySelector('.modal').focus({preventScroll:true});}
+function closeModal(id){if(!isOpen(id))return;document.getElementById(id).classList.remove('show');if(!lockPage()&&backTo){const e=document.querySelector(`[data-f="${CSS.escape(backTo)}"]`)||document.getElementById(backTo);e&&e.focus({preventScroll:true});backTo=null;}}
 
 /* Search */
-function onSearch(q){searchQ=q.trim();document.getElementById('sclear').style.display=searchQ?'':'none';document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',!searchQ&&b.dataset.tab===tab));renderAll();}
-function clearSearch(){document.getElementById('search-input').value='';onSearch('');}
 
-function updateBadge(){
-  const n=fb.log.filter(e=>e.who!==me&&(e.ts||0)>lastLogSeen).length,b=document.getElementById('new-badge');
-  if(n&&tab!=='log'){b.textContent=n>9?'9+':n;b.style.display='';}else b.style.display='none';
-}
 function setupKeyboard(){
   document.addEventListener('keydown',e=>{
-    if(e.key==='Escape'){document.querySelectorAll('.overlay.show').forEach(o=>{if(o.id!=='picker'||me)o.classList.remove('show');});return;}
+    if(e.key==='Escape'){const o=[...document.querySelectorAll('.overlay.show')].filter(o=>o.id!=='gate'&&(o.id!=='picker'||me)).pop();if(o)closeModal(o.id);return;}
+    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openFind();return;}
     if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)||e.metaKey||e.ctrlKey||e.altKey)return;
     if(document.querySelector('.overlay.show'))return;
     const k=e.key.toLowerCase();
-    if(e.key==='/'){e.preventDefault();document.getElementById('search-input').focus();return;}
+    if(e.key==='/'){e.preventDefault();openFind();return;}
     if(tab==='week'&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){chW(e.key==='ArrowLeft'?-1:1);return;}
-    const map={u:'upcoming',w:'week',m:'mine',s:'schedule',a:'all',l:'log'};
-    if(map[k])sw(map[k]);else if(k==='d')toggleTheme();else if(k==='r')setReadings(!prefs.readings);
+    const map={w:'week',q:'quarter',t:'team',u:'week',m:'week',s:'quarter',a:'quarter',l:'team'};
+    if(map[k])sw(map[k]);else if(k==='d')setTheme(effTheme()==='dark'?'light':'dark');else if(k==='r')setReadings(!prefs.readings);
   });
 }
 let _tt;
-function toast(msg,cls='tinfo'){const el=document.getElementById('toast');el.textContent=msg;el.className=`toast ${cls}`;requestAnimationFrame(()=>el.classList.add('show'));clearTimeout(_tt);_tt=setTimeout(()=>el.classList.remove('show'),4200);}
+function toast(msg,cls='tinfo',undo){const el=document.getElementById('toast');el.textContent=msg;el.className=`toast ${cls}`;if(undo){const b=document.createElement('button');b.textContent='Undo';b.onclick=()=>{el.classList.remove('show');undo();};el.append(b);}requestAnimationFrame(()=>el.classList.add('show'));clearTimeout(_tt);_tt=setTimeout(()=>el.classList.remove('show'),undo?6500:4200);}
 
 /* Start: show the list immediately, then load sync. Two CDNs, so one blocked host does not take the app down. */
 function loadScript(src){return new Promise((ok,bad)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>bad(src);document.head.appendChild(s);});}
