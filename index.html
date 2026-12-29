@@ -1079,7 +1079,7 @@ function rHero(){
     top=`<button class="big${s.length>44?' long':''}" data-f="hero" onclick="openIt('${nx.id}')"><em>${n}</em><span><strong>${u}${n===1?'':'s'} until ${esc(s)}.</strong><p>${early?`Week 1 starts ${fmtDay(WEEKS[0].s)}, and ${who}.`:`${left?`You have ${things} due this week`:'You’re done for this week'}, and ${who}.`} <span style="display:inline-block">Due ${fmtDay(nx.due)}, ${dueT(nx)}.</span></p></span></button>`;
   }else top=`<div class="big"><em>${left}</em><span><strong>${left===1?'thing':'things'} left in week ${curW}.</strong><p>${rangeLbl(curW)}, and ${who}.${curW!==cw?` <button data-f="back" onclick="setWk(${cw})">Back to this week</button>`:''}</p></span></div>`;
   return top+`<div class="line" role="group" aria-label="Weeks" style="grid-template-columns:repeat(${NW()},minmax(0,1fr))">${WEEKS.map(v=>{
-    const big=ALL.filter(x=>x.w===v.n&&isKey(x)&&mine(x)).map(x=>x.n.match(/\b(midterm|midpoint|final)\b/i)).find(Boolean),m=big?big[1][0].toUpperCase()+big[1].slice(1).toLowerCase():'';
+    const big=ALL.filter(x=>x.w===v.n&&isKey(x)&&mine(x)).map(x=>dx(x).n.match(/^(midterm|midpoint|final)\b(?! (submission|draft))/i)).find(Boolean),m=big?big[1][0].toUpperCase()+big[1].slice(1).toLowerCase():'';
     return `<button data-f="w${v.n}" class="${v.n<cw?'past':v.n===cw?'now':''}" onclick="setWk(${v.n})" aria-pressed="${curW===v.n}" aria-label="Week ${v.n}, ${rangeLbl(v.n)}, ${esc(first(lead(v.n).name))} leads${m?', '+m:''}">${v.n}${m?`<u>${m}</u>`:''}</button>`;}).join('')}</div>`;
 }
 function setWk(w){curW=w;showDone=false;if(tab!=='week')sw('week');else renderAll();}
