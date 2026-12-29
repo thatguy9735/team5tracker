@@ -205,7 +205,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);flex:none
     </div>
     <div class="sg"><div class="sg-t">Leader rotation</div>
       <div class="sg-r"><span class="sg-l">Week 1 leader</span><select id="set-lead" class="inp"></select></div>
-      <div class="hint">The rotation continues in the same order from there: Audrey, Amadeusz, Taiwo, Samantha, Andrew, Tyler.</div>
+      <div class="hint" id="set-lead-hint"></div>
     </div>
     <div class="sg"><div class="sg-t">Quarter</div>
       <div class="sg-r"><span class="sg-l">Showing</span><select class="inp" id="set-q" onchange="switchQuarter(this.value)"></select></div>
@@ -444,8 +444,10 @@ let SESSIONS=SES_A,CLOSURES=CLOSED_A;
 const QA={id:'t5q4',label:'Autumn 2026',weeks:WEEKS_A,courses:COURSES_A,items:ITEMS_A,sessions:SES_A,closures:CLOSED_A,builtin:true,lead0:4,swaps:{4:'Tyler',5:'Andrew'}};   // Tyler and Andrew traded weeks 4 and 5 (Oct 12)
 /* Winter 2027. Sources: ACCTG 501 and MKTG 535 Canvas lists, C9 Winter 2027 Weekly Schedule (Foster).
    Built in like Autumn; the team sees it only after someone switches the quarter in Settings.
-   lead0: MEM index that leads week 1 (Tyler, the next turn after Autumn week 10). */
-const QW={id:'t5q5',label:'Winter 2027',builtin:true,lead0:5,swaps:{},
+   lead0: MEM index that leads week 1 (Tyler).
+   order: who leads each week, set by hand so everyone has led five times since Spring 2026 (Tyler, Dec 28).
+   It applies while the week 1 leader is still lead0; picking someone else in Settings returns to the plain rotation. */
+const QW={id:'t5q5',label:'Winter 2027',builtin:true,lead0:5,swaps:{},order:['Tyler','Audrey Lu','Amadeusz','Taiwo','Tyler','Andrew','Samantha','Audrey Lu','Andrew','Tyler'],
   weeks:[{"n":1,"s":"2027-01-04","e":"2027-01-10"},{"n":2,"s":"2027-01-11","e":"2027-01-17"},{"n":3,"s":"2027-01-18","e":"2027-01-24"},{"n":4,"s":"2027-01-25","e":"2027-01-31"},{"n":5,"s":"2027-02-01","e":"2027-02-07"},{"n":6,"s":"2027-02-08","e":"2027-02-14"},{"n":7,"s":"2027-02-15","e":"2027-02-21"},{"n":8,"s":"2027-02-22","e":"2027-02-28"},{"n":9,"s":"2027-03-01","e":"2027-03-07"},{"n":10,"s":"2027-03-08","e":"2027-03-21"}],
   courses:{"ACCTG 501":{"s":"Accounting","k":"strat","full":"Managerial Accounting","core":true},"MKTG 535":{"s":"ACL","k":"mktg","full":"Analytics Consulting Lab"},"QMETH 579":{"s":"Leading AI","k":"macro","full":"Leading AI Solutions"},"MGMT 531":{"s":"Org Change","k":"cons","full":"Leading Organizational Change"},"MGMT 547":{"s":"Negotiations","k":"ma","full":"Successful Negotiations"},"OPMGT 540":{"s":"Supply Chain","k":"p6","full":"Sustainable Design of Global Supply Chains"},"FIN 541":{"s":"Behavioral Fin","k":"p7","full":"Behavioral Finance"},"ENTRE 509":{"s":"Entrepreneurship","k":"p8","full":"Foundations of Entrepreneurship"},"OTHER":{"s":"Other","k":"other","full":"Other","core":true}},
   closures:[{d:'2027-01-18',n:'Martin Luther King Jr. Day'},{d:'2027-02-15',n:'Presidents Day'}],
@@ -504,7 +506,8 @@ function first(n){return String(n||'').split(' ')[0];}
 function av(m,s){return `<span class="av">${m.init}</span>`;}
 function memOf(n){return MEM.find(m=>m.name===n);}
 function leadStart(){return +(fb.settings.leaderStart??(QCFG||QA).lead0??4);}
-function rotLead(w){const st=leadStart();return MEM[((w-1)+st)%MEM.length];}
+function setOrder(){const q=QCFG||QA;return q.order&&leadStart()===q.lead0?q.order:null;}
+function rotLead(w){const st=leadStart(),o=setOrder();return (o&&memOf(o[w-1]))|| MEM[((w-1)+st)%MEM.length];}
 function lead(w){const o=(fb.leaders||{})['w'+w]||((QCFG||QA).swaps||{})[w];return (o&&o!=='rotation'&&memOf(o))||rotLead(w);}
 function isSwapped(w){return lead(w).name!==rotLead(w).name;}
 function crs(c){return COURSES[c]||COURSES.OTHER;}
@@ -1500,6 +1503,7 @@ function openSettings(){
   document.getElementById('set-link').value=s.meetLink||'';
   document.getElementById('set-lead').innerHTML=MEM.map((m,i)=>`<option value="${i}">${esc(m.name)}</option>`).join('');
   document.getElementById('set-lead').value=String(leadStart());
+  document.getElementById('set-lead-hint').textContent=setOrder()?'This quarter’s order is set week by week so everyone’s turns even out. See it on the Team page. Picking a different week 1 leader replaces it with the plain rotation.':'The rotation continues in the same order from there: Audrey, Amadeusz, Taiwo, Samantha, Andrew, Tyler.';
   showModal('set-modal');
 }
 function saveSettings(){
