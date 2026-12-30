@@ -42,7 +42,7 @@ h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
 h1,h2,.brand,.modal-t{font-family:var(--serif);font-weight:600}
 h1{font-size:32px;line-height:1.15;text-wrap:balance}h2{font-size:22px;line-height:1.25}h3{font-size:15px;font-weight:600}
 .dim{color:var(--t3)}.sm{font-size:14px}.bad{color:var(--red);font-weight:600}
-.w{max-width:1160px;padding-inline:36px}
+.w{padding-inline:36px}
 
 /* Frame */
 .side{position:fixed;inset:0 auto 0 0;width:224px;display:flex;flex-direction:column;gap:6px;padding:24px 16px 16px;background:var(--panel);border-inline-end:1px solid var(--line);z-index:5}
@@ -75,7 +75,7 @@ main{padding-top:28px}
 .line u{text-decoration:none;color:var(--goldt);font-weight:500}
 
 /* Sections and rows */
-.cols{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:40px}.cols>div>section+section{margin-top:36px}
+.cols{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:40px}.cols section+section,.rt>div+div{margin-top:36px}
 .hd{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
 .panel1{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 20px 6px}
 .day{font-size:14px;font-weight:600;padding:16px 0 2px;color:var(--t3)}.day.late{color:var(--red)}
@@ -146,6 +146,11 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);flex:none
   .overlay:not(.mid){align-items:flex-end}.modal{width:100%;height:auto;max-height:92vh;max-height:92dvh;border-radius:16px 16px 0 0;padding:18px 18px calc(28px + env(safe-area-inset-bottom,0px))}
   .toast{bottom:calc(76px + env(safe-area-inset-bottom,0px))}.tools .seg{flex:1 1 100%}.tools select{flex:1 1 140px}.wk p{padding-inline-start:0}
 }
+/* Wide screens: three columns side by side, and weeks next to each other */
+@media(min-width:1500px){.w{padding-inline:44px}.cols{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);gap:48px}.rt{display:contents}.rt>div+div{margin-top:0}
+  .wks,.gd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px;align-items:start}}
+@media(min-width:2200px){.wks,.gd{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:3000px){.wks,.gd{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -1161,13 +1166,13 @@ function rWeek(){
       ${dn.length?`<button class="fold" data-f="done" aria-expanded="${showDone}" onclick="showDone=!showDone;renderAll()">Done, ${dn.length}${CHEV}</button>${showDone?`<ul>${dn.map(x=>aRow(x)).join('')}</ul>`:''}`:''}
       ${open.length>1?`<button class="link-btn" data-f="mark" onclick="markWeek(${w})">Mark all ${open.length} done</button>`:''}</section>
     ${nxt.length?`<section>${hd(w===cw?'Next week':`Week ${w+1}`,`${nxt.length} due`)}<ul>${nxt.map(x=>aRow(x,{date:1})).join('')}</ul></section>`:''}
-  </div><div>
+  </div><div class="rt"><div>
     <section>${hd('Sessions and meetings')}${weekEvents(w)}<div class="btns"><button class="btn" data-f="addm" onclick="openMeet(${w})">Add a meeting</button></div>${fb.settings.meetLink?'':'<p class="hint">Add the Teams link in Settings to get Join buttons.</p>'}</section>
-    <section>${hd(mineLead?'From you, the lead':`From ${esc(first(L.name))}, the lead`)}
+    </div><div><section>${hd(mineLead?'From you, the lead':`From ${esc(first(L.name))}, the lead`)}
       ${ln?.text?`<div class="note1">${esc(ln.text)}</div><div class="sm dim" style="margin-top:6px">${esc(first(ln.by||''))}, ${fmtTs(ln.ts)}</div>`:`<p class="empty" style="padding-bottom:0">${mineLead?'Tell the team what to focus on and who takes what.':'No note for this week yet.'}</p>`}
       <div class="btns">${mineLead?`<button class="btn bacc" data-f="ln" onclick="openLeaderNotes()">${ln?.text?'Edit note':'Write a note'}</button>`:''}<button class="btn" data-f="dg" onclick="copyDigest(${w})">Copy update for Teams</button><button class="btn" data-f="tr" onclick="openLead(${w})">Trade weeks</button></div>${isSwapped(w)?`<p class="hint">Traded. The rotation had ${esc(first(rotLead(w).name))}.</p>`:''}</section>
     ${core.length?`<section>${hd('How the team is doing')}${core.map(x=>{const s=fb.state[x.id]||{};return `<div style="padding:8px 0 12px;border-bottom:1px solid var(--line)"><button data-f="tm-${x.id}" onclick="openIt('${x.id}')" style="min-height:44px;font-weight:500">${esc(dx(x).short)}</button>${isTeam(x)?`<div class="sm dim">${s.done?`Done by ${you(s.doneBy||'')}`:{working:'In progress',review:'Needs review'}[s.status]||'Not started'}${s.done?'':s.owner?`, ${s.owner===me?'you have':esc(first(s.owner))+' has'} it`:', nobody has it yet'}</div>`:avs(x)}</div>`;}).join('')}</section>`:''}
-  </div></div>`;
+  </div></div></div>`;
 }
 
 /* ================= QUARTER ================= */
@@ -1194,7 +1199,7 @@ function rQuarter(){
     <div class="seg" role="group" aria-label="Show">${[['mine','Graded'],['team','Team work'],['all','Everything']].map(([k,l])=>`<button data-f="sc-${k}" aria-pressed="${sc===k}" onclick="prefs.scope='${k}';savePrefs();renderAll()">${l}</button>`).join('')}</div></div>
     <div class="btns"><button class="btn" data-f="qa" onclick="openCustom()">Add an assignment</button><button class="btn" data-f="qe" onclick="openElectives()">Your electives</button><button class="btn" data-f="qi" onclick="exportICS()">Add to your calendar</button></div>
     ${avg===null?'':`<p style="margin-top:18px">Your average is <b>${avg}%</b> across ${g.length} score${g.length>1?'s':''}, including team scores. <span class="dim">Only you see this.</span></p>`}
-    ${body||`<p class="empty">Nothing matches. Try another word, or choose Everything.</p>`}
+    ${body?`<div class="wks">${body}</div>`:`<p class="empty">Nothing matches. Try another word, or choose Everything.</p>`}
     ${HIDDEN.length?`<section class="wk">${hd('Removed from the tracker',HIDDEN.length)}${HIDDEN.map(x=>`<div class="act"><div><b>${esc(x.n)}</b><div class="sm dim">${esc(crs(x.c).s)}, due ${fmtDay(x.due)}. Removed by ${esc(first(x.edited.by||''))}.</div></div><button class="btn" data-f="uh-${x.id}" onclick="unhideItem('${x.id}')">Restore</button></div>`).join('')}</section>`:''}`;
 }
 
@@ -1207,12 +1212,12 @@ function rTeam(){
     <section>${hd('Teammates',`Week ${cw}, shared courses`)}${MEM.map(m=>{const d=K.filter(x=>doneBy(x,m.name)).length,st=ALL.filter(x=>fb.blocked[x.id]?.by===m.name),own=ALL.filter(x=>fb.state[x.id]?.owner===m.name&&!fb.state[x.id]?.done);
       return `<div class="per"><span class="av${on.has(m.name)?' here':''}">${m.init}</span><div><b>${esc(first(m.name))}${m.name===me?' (you)':''}</b><div class="sm dim">${fmtIn(now,m.tz)} ${TZL[m.tz]}${on.has(m.name)?', online':''}${lead(cw).name===m.name?', leading this week':''}${own.length?`, has ${own.length} team item${own.length>1?'s':''}`:''}</div>${st.map(x=>`<button class="sm bad" style="min-height:44px;display:block" data-f="st-${x.id}" onclick="openIt('${x.id}')">Stuck on ${esc(dx(x).short)}</button>`).join('')}</div><span class="sm">${K.length?`${d} of ${K.length} done`:'Nothing due'}</span></div>`;}).join('')}</section>
     <section>${hd('Recent activity')}${log.length?log.map(e=>`<div class="act"><div><b>${esc(first(e.who))}</b> ${esc(e.action)}${e.label&&e.label!==e.id||BYID[e.id]?` ${esc(BYID[e.id]?label(e.id):e.label)}`:''}</div><span class="sm dim">${fmtTs(e.ts)}</span></div>`).join(''):'<p class="empty">Nothing yet this quarter. Checkmarks, comments and trades show up here.</p>'}${fb.log.length>8?`<button class="link-btn" data-f="ml" onclick="moreLog=!moreLog;renderAll()">${moreLog?'Show less':'Show more'}</button>`:''}</section>
-  </div><div>
+  </div><div class="rt"><div>
     <section>${hd('Announcement')}${fb.announce?.text?`<div class="note1">${esc(fb.announce.text)}</div>`:'<p class="empty" style="padding-bottom:0">Pin a message to the top of everyone’s week.</p>'}<div class="btns"><button class="btn" data-f="an" onclick="openAnnouncement()">${fb.announce?.text?'Edit or clear':'Pin a message'}</button></div></section>
     <section>${hd('Polls')}${polls.map(([pid,p])=>{const v=p.votes||{},tot=Object.keys(v).length,my=v[uk(me)];
       return `<div style="padding:14px 0;border-bottom:1px solid var(--line)"><b style="font-weight:600">${esc(p.q)}</b>${(p.opts||[]).map((o,i)=>{const wh=Object.entries(v).filter(([,x])=>x===i).map(([k])=>first(k.replace(/_/g,' ')));return `<button class="opt" data-f="p-${pid}${i}" aria-pressed="${my===i}" onclick="votePoll('${pid}',${i})"><i style="width:${tot?wh.length/tot*100:0}%"></i><span>${esc(o)}</span><span class="sm">${esc(wh.join(', '))||'0'}</span></button>`;}).join('')}<div class="hint">${esc(first(p.by||''))}, ${fmtTs(p.ts)}. ${tot} of ${MEM.length} voted.${p.by===me?` <button class="link-btn danger" data-f="dp-${pid}" onclick="deletePoll('${pid}')">Delete</button>`:''}</div></div>`;}).join('')||'<p class="empty" style="padding-bottom:0">Ask the team something and see votes live.</p>'}<div class="btns"><button class="btn" data-f="np" onclick="openPollModal()">Start a poll</button></div></section>
-    <section>${hd('Who leads when')}${WEEKS.map(W=>`<div class="per l"><span class="sm dim">Week ${W.n}</span><span style="${W.n===cw?'font-weight:600':''}">${esc(first(lead(W.n).name))}${W.n===cw?', now':''}${isSwapped(W.n)?' <span class="sm dim">(traded)</span>':''}</span><button class="link-btn sm" data-f="ld-${W.n}" onclick="openLead(${W.n})" aria-label="Change who leads week ${W.n}">Change</button></div>`).join('')}</section>
-  </div></div>`;
+    </div><div><section>${hd('Who leads when')}${WEEKS.map(W=>`<div class="per l"><span class="sm dim">Week ${W.n}</span><span style="${W.n===cw?'font-weight:600':''}">${esc(first(lead(W.n).name))}${W.n===cw?', now':''}${isSwapped(W.n)?' <span class="sm dim">(traded)</span>':''}</span><button class="link-btn sm" data-f="ld-${W.n}" onclick="openLead(${W.n})" aria-label="Change who leads week ${W.n}">Change</button></div>`).join('')}</section>
+  </div></div></div>`;
 }
 
 /* ================= ONE ASSIGNMENT ================= */
@@ -1276,13 +1281,13 @@ function ratingInfo(x){const r=fb.ratings[x.id]||{};const v=Object.values(r).map
 /* ================= GUIDE ================= */
 function rGuide(){
   const S=(t,L)=>`<section class="gsec">${hd(t)}<dl>${L.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl></section>`,core=Object.keys(COURSES).filter(c=>c!=='OTHER'&&isCore(c)).map(c=>crs(c).s).join(' and ');
-  return S('Start here',[['Open it anywhere','Use the same link on your phone and laptop. On a phone, choose Add to Home Screen in the browser’s share menu to open it like an app.'],['Pick your name once per device','Your checkmarks and comments are saved under it.'],['Changes show up for everyone right away','You never need to refresh.']])
+  return '<div class="gd">'+S('Start here',[['Open it anywhere','Use the same link on your phone and laptop. On a phone, choose Add to Home Screen in the browser’s share menu to open it like an app.'],['Pick your name once per device','Your checkmarks and comments are saved under it.'],['Changes show up for everyone right away','You never need to refresh.']])
    +S('The three pages',[['This week','What you owe next, your list, class sessions and meetings, the lead’s note, and how the team is doing. Tap a week on the line to look ahead or back.'],['Quarter','Every assignment by week. Search it, or filter by course and status. Everything also shows readings and videos.'],['Team','Who’s online and who’s stuck, polls, the lead rotation and recent activity.']])
    +S('On an assignment',[['The circle marks it done',`Team work in ${esc(core)} has one circle for all six of us. For everything else, you check your own.`],['Tap the name for the rest','Status, who has it, comments, the shared doc and the due date in your time zone.'],['I’m stuck','Shows your name in red on the item and alerts anyone who’s online. Anyone can mark it solved.'],['Change date or name','Use it when a professor moves something. It changes for everyone.']])
    +S('What others can see',[['Shared with the team','Checkmarks, comments, links, polls, difficulty ratings and team scores.'],['Only on your device','Your personal scores and private notes. They don’t follow you to another phone or laptop, and backups don’t include them.']])
    +S('Leading a week',[['Write a note','It shows on everyone’s week. Only that week’s lead can write it.'],['Copy update for Teams','Puts the week’s work, meetings and anything stuck on your clipboard, ready to paste in the chat.'],['Trade weeks','Changes the lead for one week. If two people trade, change both weeks.']])
    +S('Settings and fixes',[['Not saving','The team database is refusing access. Tyler can fix it in the Firebase console, under Realtime Database, Rules.'],['Sync blocked here','A work VPN or an ad blocker is in the way. Try another network or a normal browser tab.'],['Backups','Settings has Download a backup. Keep the file private.'],['Changing quarters','Settings switches the quarter for the whole team. Past quarters stay saved.']])
-   +`<section class="gsec">${hd('Keyboard')}<p style="line-height:2.200;padding-top:10px"><span class="kbd">Ctrl K</span> or <span class="kbd">/</span> search, <span class="kbd">W</span> this week, <span class="kbd">Q</span> quarter, <span class="kbd">T</span> team, <span class="kbd">←</span> <span class="kbd">→</span> change week, <span class="kbd">R</span> readings, <span class="kbd">D</span> dark or light, <span class="kbd">Esc</span> close</p><p class="hint" style="margin-top:28px">Photo: <a href="https://npgallery.nps.gov/AssetDetail/522c96a0-9a05-47b1-8d9a-c11597f8793f" target="_blank" rel="noopener">Mount Rainier in Winter</a>, National Park Service, public domain.</p></section>`;
+   +`<section class="gsec">${hd('Keyboard')}<p style="line-height:2.200;padding-top:10px"><span class="kbd">Ctrl K</span> or <span class="kbd">/</span> search, <span class="kbd">W</span> this week, <span class="kbd">Q</span> quarter, <span class="kbd">T</span> team, <span class="kbd">←</span> <span class="kbd">→</span> change week, <span class="kbd">R</span> readings, <span class="kbd">D</span> dark or light, <span class="kbd">Esc</span> close</p><p class="hint" style="margin-top:28px">Photo: <a href="https://npgallery.nps.gov/AssetDetail/522c96a0-9a05-47b1-8d9a-c11597f8793f" target="_blank" rel="noopener">Mount Rainier in Winter</a>, National Park Service, public domain.</p></section>`+'</div>';
 }
 
 /* ================= ACTIONS ================= */
